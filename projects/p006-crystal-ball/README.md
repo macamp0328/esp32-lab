@@ -117,6 +117,7 @@ measure list and print settings in [cad/](cad/README.md))
 3. Feet, optional: [feet](cad/stl/p006-feet.stl), 3 mm, or the felt pads.
 4. Off the breadboard: solder the six wires straight onto the s3mini's header pins (the box has
    no room for Dupont sockets under it); heat-shrink on every joint.
+5. Light into the orb, [optics.md](optics.md): no lens; white paper inside the pot (+42% light, more even); a clear-PETG cap only if the dots show.
 
 **Measure** (the prototype answers these)
 | What | How | Decides |

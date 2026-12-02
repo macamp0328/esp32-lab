@@ -5,6 +5,7 @@ the top (open it in OpenSCAD's Customizer, or pass `-D name=value`). `./export.s
 and `png/` (needs OpenSCAD 2025 or later: `brew install --cask openscad@snapshot`).
 [../cad-fusion/](../cad-fusion/) holds the same parts as a Fusion script, a port kept as a template
 for parts that need Fusion; this `.scad` stays the source ([why](../cad-fusion/COMPARISON.md)).
+Diffuser caps for the ring are in [p006_optics.scad](p006_optics.scad); [../optics.md](../optics.md) says when to print them.
 
 ![box, exploded](png/box-assembly.png)
 

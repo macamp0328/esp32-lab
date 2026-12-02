@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild every STL and preview PNG in this folder from p006_parts.scad.
+# Rebuild every STL and preview PNG in this folder from p006_parts.scad and p006_optics.scad.
 # Needs OpenSCAD 2025 or later (Homebrew: openscad@snapshot); OPENSCAD=/path/to/openscad overrides.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -32,4 +32,10 @@ png plug-post plug_post 60,0,30
 png plug-base plug_base 50,0,30
 png fit-box fit_box 45,0,30
 png fit-plug fit_plug 50,0,20
+
+scad=p006_optics.scad  # diffuser caps (../optics.md)
+stl optics_coupons coupons
+png optics-coupons coupons 50,0,20
+png optics-seat seat 72,0,35
+png optics-section section 85,0,0 --projection=o
 echo "export: $(ls stl | wc -l | tr -d ' ') STL, $(ls png | wc -l | tr -d ' ') PNG"
