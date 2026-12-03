@@ -28,7 +28,7 @@ constexpr uint32_t kBootFadeMs = 2000;
 
 #if DEMO_MODE
 // gain: the pattern's own brightness (0..255). Patterns that light the whole ring sit near the
-// 150 mA cap; sparse ones run brighter. FastLED's limiter still caps the total.
+// POWER_MAX_MA cap (tuned at 200 mA); sparse ones run brighter. FastLED's limiter caps the total.
 struct Pattern {
   const char* name;
   lab_fx::Fn fn;
@@ -36,14 +36,14 @@ struct Pattern {
 };
 const Pattern kPatterns[] = {
     {"glow", lab_fx::glow, GLOW_BRIGHTNESS},
-    {"breathe", lab_fx::breathe, 72},
-    {"ember", lab_fx::ember, 110},
+    {"breathe", lab_fx::breathe, 96},
+    {"ember", lab_fx::ember, 146},
     {"orbit", lab_fx::orbit, 255},
-    {"tide", lab_fx::tide, 200},
-    {"lava", lab_fx::lava, 110},
-    {"aurora", lab_fx::aurora, 120},
-    {"twinkle", lab_fx::twinkle, 200},
-    {"drift", lab_fx::drift, 60},
+    {"tide", lab_fx::tide, 255},
+    {"lava", lab_fx::lava, 146},
+    {"aurora", lab_fx::aurora, 160},
+    {"twinkle", lab_fx::twinkle, 255},
+    {"drift", lab_fx::drift, 80},
 };
 constexpr uint8_t kPatternCount = sizeof(kPatterns) / sizeof(kPatterns[0]);
 CRGB incoming[NUM_LEDS];

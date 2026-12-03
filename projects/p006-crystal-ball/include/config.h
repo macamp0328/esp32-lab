@@ -19,9 +19,10 @@
 // Power: the ring runs off the s3mini's 3V3 pin, so the regulator carries it plus the chip and
 // WiFi. POWER_VOLTS stays 5: FastLED's milliwatts per channel assume 5 V, so 5 makes
 // POWER_MAX_MA the real current cap. Full white at full brightness damages the ring (SparkFun).
+// FastLED counts ~16 mA per channel; the APA102-2020 takes ~10, so real draw is ~2/3 of `ma_est`.
 #define POWER_VOLTS     5
-#define POWER_MAX_MA    150
-#define GLOW_BRIGHTNESS 72  // 0..255; 48 was too dim under the orb (2026-11-22); ~72 meets the cap
+#define POWER_MAX_MA    200  // 2026-11-26: 150 too dim, 200 brighter and cool, 300 warm (Miles)
+#define GLOW_BRIGHTNESS 96   // 0..255; 48 too dim (2026-11-22), 72 met the 150 mA cap, 96 meets 200
 
 #define AUDIO_MODE 0
 

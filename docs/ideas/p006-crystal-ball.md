@@ -41,11 +41,15 @@ Collecting facts for now; the goal comes later.
 | Ring bare metal | all four mounting rings are **ground**; the two square pads by "17" are C1 (5V to ground), marked do-not-populate | SparkFun board file |
 | Ring lead wire | `wire-silicone-kit-01` (Trobing, FNSKU X0024CUW83; UL 3132, tinned strands, silicone); gauge ?, printed on the wire (22–26 AWG suits the pads; 22 is ~1.6 mm over the insulation) | photo 2026-11-22 |
 | Prototype board | s3mini on laptop USB | decided 2026-11-06 |
-| Battery | **18650 Li-ion, Miles's spare cells** (1, or 2 in parallel), one-cell supply | Miles 2026-11-09 |
+| Battery | **18650 Li-ion, Miles's spare cells, 2 in parallel** (a matched pair), one-cell supply | Miles 2026-11-09; the pair 2026-12-02 |
 | Battery location | outside the pot on the shelf, cable under the pot and up through the drain hole (one 18650 would also fit inside) | leaning outside |
 | 18650s on hand | **protected, ~70 mm**; count, brand/mAh on the wrap, age/source ?; not in stock.yaml yet | Miles 2026-11-23 |
 | 18650 charger on hand? | yes, more than one | Miles 2026-11-23 |
-| 18650 holder | buy: 1 cell, open (no switch: cell out = off), fits 70 mm protected cells, in a printed box behind the pot | 2026-11-24 |
+| 18650 holder | buy: 1 cell, open, fits 70 mm protected cells, **two of them, leads in parallel**, in a printed box behind the pot | 2026-11-24; ×2 2026-12-02 |
+| Power switch | on the box, cuts the cell from everything: between the holder's + and Q3 | Miles 2026-12-02 |
+| Button | one, on the box; job decided later; GPIO 9 * proposed | Miles 2026-12-02 |
+| Leads | the ring and the box each end in a ~2–3 in 4-wire tail with a connector (JST SM 4-pin proposed), joined by an extension, so each can be reused | Miles 2026-12-02 |
+| Build order | unhoused on the bench until the circuit and parts are proven; the box after | Miles 2026-12-02 |
 | Battery, inside | 2000 mAh pouch or one 18650 fits; the 4400 mAh pack leaves no room under the hook | derived 2026-11-09 |
 | Final board | s3mini (on hand), in the printed box, cell on its 5V pin through Q3, a reverse guard (no TP4056 since 2026-11-23); Feather ESP32-S3 is the alternative | Miles 2026-11-09 |
 | Ring supply | straight off the 18650 (3.0–4.2 V); no level shifter, no boost. **Below the datasheet's 5.0 V typical / 5.5 V max** (it prints no minimum), so dim or off-color is possible: the prototype decides | follows 2026-11-09; datasheet read 2026-11-22 |
@@ -57,7 +61,7 @@ Collecting facts for now; the goal comes later.
 | Ring height under the orb | ? | prototype |
 
 ## What the plan still needs (2026-11-09)
-Current list, with the buys: the project README, "Still needed for phase 2" (layout B, 2026-11-24).
+Current list, with the buys: the project README, "Phase 2 plan" (layout B, revised 2026-12-02).
 
 **Decisions (Miles):**
 1. The goal, in one line. Draft: "a soft glow in the orb whenever someone is in the living room,
@@ -252,26 +256,15 @@ The s3mini matches Waveshare's **ESP32-S3-Zero** (same ESP32-S3FH4R2, RGB LED on
 - No fuel gauge: a 2-resistor divider (2 × 100k, ~20 µA) from cell + to an ADC pin
   (GPIO 1–10 are ADC1) reads the voltage. No resistors on hand: buy an assortment.
 
-Diagram: [p006-phase2-wiring.svg](p006-phase2-wiring.svg) (redrawn 2026-11-24 for layout B: the
-cell, s3mini and perfboard in one printed box behind the pot, Q3 reverse guard, a 4-wire cable to
-the ring; cell sense and ring switch on proposed GPIO 1 and 2 *).
+Diagram: [p006-phase2-wiring.svg](p006-phase2-wiring.svg) (redrawn 2026-12-02: two cells in
+parallel, the switch, D1, F1, the button and one connector; cell sense, ring cutoff and button on
+proposed GPIO 1, 2 and 9 *).
 
-Recommended wiring, layout B (2026-11-24; the TP4056 went 2026-11-23, cells charge out of the
-orb). Everything but the ring sits in the printed box. Low-cell protection: the project README,
-"Not running the cell too low". * = proposed pin, not in board.h yet.
-1. Holder **−** (black) → perfboard ground.
-2. Holder **+** (red) → **Q3** drain. Q3 gate → ground. Q3 source is the **+ bus**.
-3. + bus → s3mini **5V** pin (red). s3mini **GND** → ground (black).
-4. Cell sense: + bus → R4 100k → **GPIO 1** * (white) → R5 100k → ground; 100 nF across R5.
-5. Ring switch: + bus → Q1 source; R1 100k from + bus to Q1 gate; Q2 drain → Q1 gate, Q2 source
-   → ground, Q2 gate → **GPIO 2** * (blue); R3 100k from Q2 gate to ground.
-6. 4-pin Dupont plug on the perfboard (kit on hand): Q1 drain (red, ring +), ground (black),
-   **GPIO 4** (green, data), **GPIO 5** (yellow, clock).
-7. Cable, ~30–40 cm, silicone wire: from the plug out of the box, under the pot on felt feet, up
-   the drain hole. Red → ring **5V**, black → **G**, green → **DI**, yellow → **CI**. CO, DO bare.
-8. No ring switch (1b reads the dark ring under ~2 mA): + bus straight to the plug's red pin.
-9. Only if WiFi resets show up on a low cell: ≤220 µF across the s3mini's 5V and GND (the 1000 µF
-   on hand can trip the cell's protection when the cell goes in).
+Wiring, layout B revised 2026-12-02 (Miles: only the ring in the pot, on a printed holder, its
+lead along a printed coaster's channel; in the box two cells in parallel, the s3mini, a
+protoboard, one on/off switch that cuts the cells, and one button; one connector, at the box).
+The checklist, the 4-wire pinout, the buy list and the unattended-safety table live in the
+project README, "Phase 2 plan". The 2026-11-24 checklist is in git history (ef63192).
 
 Energy: about the same as the Feather (s3mini asleep ~1 mA, mostly its RGB LED idling):
 ~8 days on one ~3,500 mAh cell at 5 h/day, ~2 weeks on two.
@@ -284,7 +277,7 @@ Energy: about the same as the Feather (s3mini asleep ~1 mA, mostly its RGB LED i
 | USB while battery in | safe | **never**: flash over WiFi |
 | Usable cell range | down to ~3.3 V | down to ~3.5 V |
 
-Ring switch (fit only if 1b shows a dark draw above ~2 mA):
+Automatic ring cutoff (Q1, Q2; the "ring switch" until 2026-12-02, fitted from the start since):
 | Part | What | Connections |
 | --- | --- | --- |
 | Q1 | P-FET, logic level (AO3401A or similar, SOT-23) | S → BAT, D → ring 5V, G → node X |
@@ -318,7 +311,7 @@ sized from what phase 1 measures.
 | # | Risk | What happens | Fix |
 | --- | --- | --- | --- |
 | 1 | Cell put in backwards | about −3.7 V into the s3mini and the ring: both likely dead. Holders do not stop it | **Q3**, an AO3401A (same pack as Q1) as a reverse guard in the + line: drain to cell +, source to the load, gate to GND. Correct way round it conducts (~0.05 Ω); backwards it is off. Mark + in the print too |
-| 2 | USB into the s3mini with the cell in | USB's 5 V goes straight into the cell (5V pin = USB power, no diode) | by design: the s3mini's USB-C reachable only through the cell's hatch, so the cell is out first. A diode would cost ~0.3 V of the cell's range |
+| 2 | USB into the s3mini with the cell in | USB's 5 V goes straight into the cell (5V pin = USB power, no diode) | since 2026-12-02 **D1**, a 1N5817 from the + bus to the 5V pin: USB never reaches the cells, switch on or off. It drops ~0.2–0.35 V for the s3mini only (the ring stays on the cells), so the S3 runs at ~3.0–3.2 V near the 3.5 V cut. (2026-11-24: the box let a USB plug in only with the cell out) |
 | 3 | Data level on a full cell | APA102 wants **0.7 × VDD** (datasheet): 2.94 V at 4.2 V; the S3 gives ~3.3 V. Thin margin, fine at 3.3 V supply today | phase 1b on a fresh cell watches for flicker. Fallback: a 74AHCT125 (buy) between S3 and ring; the 74HC125 on hand has the same 0.7 × VCC threshold, so it does not help |
 | 4 | Color drift as the cell falls 4.2 → 3.5 V | blue and green need headroom; warm colors drift least | 1b shows it; the firmware can scale brightness by the cell reading |
 | 5 | Cell reading off | 100k/100k is a weak source for the S3's ADC; ±0.1 V moves the 3.5 V cut | 100 nF across R5, average 16+ reads, calibrate once against the multimeter |
@@ -330,12 +323,12 @@ over-discharge (three layers: firmware cut, ring switch, cell protection).
 ### What can go
 | Part | Verdict |
 | --- | --- |
-| Switched battery box | **go**: an open 1-cell holder. The cell comes out to charge anyway, so "cell out" is the off switch, and putting it back in opens the OTA window |
-| JST plug in the lead | **go**: the cable needs 4 wires, and a 4-pin Dupont plug (kit on hand) where it meets the perfboard lets it be threaded up the drain hole first |
-| Felt feet | **stay** with B (the cable runs under the pot); they would go with C |
-| Ring switch (Q1, Q2) | keep on the buy list (the AO3401A pack also gives Q3), fit only if 1b reads the dark ring above ~2 mA. The datasheet's 0.7 mA per LED is at 5 V; at 3.7 V it may be less |
+| Switched battery box | **go**: an open 1-cell holder. 2026-11-24: "cell out" was the off switch. **Since 2026-12-02 a panel switch on the box is** (Miles), and switching on opens the OTA window |
+| JST plug in the lead | **back 2026-12-02** (Miles): a JST SM 4-pin connector on the ring's and the box's tails, joined by an extension, so each part can be reused. (2026-11-24: one cable, a Dupont plug at the perfboard) |
+| Felt feet | **stay**: the leads still run under the pot, and its weight must not sit on them (grill 2026-12-02, #3) |
+| Ring switch (Q1, Q2) | **fitted from the start since 2026-12-02**, renamed the automatic ring cutoff: the S3 powers the ring only while it glows. (2026-11-24: only if 1b read the dark ring above ~2 mA) |
 | Cell sense divider | **stays**: it is the main protection, two resistors |
-| Diode against USB backfeed, boost to 5 V | not worth it: range lost, or more parts and idle draw |
+| Diode against USB backfeed, boost to 5 V | diode **in since 2026-12-02** (D1, the s3mini's feed only, so it costs little range); boost still out: more parts and idle draw |
 
 ### Everything in one printed box (asked 2026-11-23)
 Moving the cell, the s3mini and the perfboard out of the pot into one print takes everything but the
@@ -360,18 +353,56 @@ in from the top), and the pot's bottom needs no measuring. In the box: the open 
 lid, the s3mini and the perfboard; the s3mini's USB-C port opens into the cell's slot, so a cable
 fits only with the cell out (corner 2). In the pot: a printed drain-hole plug with a post that
 holds the ring just under the hook's tip, and a notch for the cable. WiFi now works from the box,
-outside the concrete. Wiring: "Recommended wiring, layout B" above.
+outside the concrete. Wiring: the project README, "Phase 2 plan" (revised 2026-12-02).
 
-Buy list for B (replaces the switched box and the JST plug):
-1. 18650 holder, 1 cell, open, fits ~70 mm protected cells (wire leads or PCB pins).
-2. AO3401A P-FET (SOT-23) ×5 + SOT-23 to DIP adapters: Q1 ring switch, Q3 reverse guard.
-3. 2N7000 N-FET (TO-92) ×5: Q2.
-4. Resistor kit with 100k.
-5. Ceramic capacitor kit with 100 nF (cell sense).
-6. Perfboard, ~2 × 8 cm.
-7. Adhesive felt, pads and a thin sheet: feet over the cable, a ring on the rim under the glass.
-8. Filament, if none is on hand.
-Maybe: 74AHCT125 (if the data level flickers on a full cell), PIR.
+**Revised 2026-12-02 (Miles).** Still B, with three changes: an **on/off switch** on the box that
+cuts the cell from everything, **one button** whose job comes later, and **plug-together leads**:
+the ring's wires leave the drain hole as a ~2–3 in tail with a connector, the box has the same
+tail, and an extension joins them, so the ring, the box and the cable can each be reused. All of
+it runs unhoused on the bench until the circuit and parts are proven; the box design comes after.
+The switch also settles corner 2 (USB is safe with it off) and makes the OTA window a flick of the
+switch. Buy list, checklist and the 4-wire pinout: the project README, "Phase 2 plan" (the
+2026-11-24 list plus a mini toggle and JST SM 4-pin pigtail pairs).
+
+### Grill of the revised layout (2026-12-02)
+Asked by Miles. Ranked, worst first; nothing here is changed in the plan until Miles says yes.
+
+| # | Weak spot | Why it matters | Proposal |
+| --- | --- | --- | --- |
+| 1 | **Battery life against the brightness wanted** | The power budget below guessed a 20–50 mA glow and got ~8–10 days. Under the orb, ~95 mA real was too dim and ~130 mA (today's 200 mA cap) "not bright". At 4 h a day that is ~3–5 days per cell, not a week (table below), and today's firmware, WiFi on all day, gives 1–2 | Decide days per cell before brightness. Light first from the white paper liner ([optics.md](../../projects/p006-crystal-ball/optics.md): +42% on the orb, free). Then pick one: two cells **in parallel** (same model, charged together) doubles it; presence gating; or a swap twice a week. Needs the cells' mAh (fact 1). **Chosen: two cells in parallel (Miles, 2026-12-02)**, ~7–10 days at today's brightness |
+| 2 | USB with the switch **on** | USB's 5 V reaches the cell through Q3, which conducts both ways once on. Only a rule stops it; the protected cell's overcharge cut (~4.25–4.3 V) is the backstop | Bench: a tag on the USB-C end. Box: an interlock, the USB-C hole reachable only with the switch off. A Schottky between the + bus and the 5V pin would block it, but costs ~0.3–0.4 V and moves the low-cell cut to ~3.7 V, about half the cell |
+| 3 | The leads under a concrete pot | Without feet the pot's weight sits on the wires. The latching connectors hold harder than the ring's 1.0 × 2.5 mm pads, so a tug on the pot tears the pads, not the connector | Feet (or a channel) stay **required**. Strain relief at both ends: the wires glued or clamped in the post's groove, a knot or tie inside the box hole |
+| 4 | Clock and data over ~50 cm and three joins | Fast S3 edges ring on a long clock line, and an APA102 counts a ringing edge as an extra clock: garbled colors. Margin is thin on a full cell (needs 2.94 V, gets 3.3) | Fewer joins: a ~30 cm box tail plugged straight into the ring tail, the extension only when the box is farther. Firmware: lower GPIO drive strength on 4 and 5. Parts, if 1b shows glitches: 33–100 Ω in series on DI and CI at the box end (not in the cart: only 100k is) |
+| 5 | Reuse can bite | Another APA102 strip with its own pin order, plugged into the box tail, could put the cell's + on GPIO 4 or 5 (3.3 V pins) | The lab's 4-pin order (1 +, 2 clock, 3 data, 4 ground) as a line in docs/decisions.md, and a tag on every half |
+| 6 | The ring switch is "optional" | A dark ring draws ~10–14 mA: 7–10% of a cell a day, more than the sleeping S3 | Fit Q1 and Q2 from the start; the parts are already in the cart |
+| 7 | Small ones | The s3mini's own WS2812 idles ~1 mA while the S3 sleeps; GPIO 9 on the header is not checked; asleep, DI and CI must be held low and the button needs its RTC pull-up | Check GPIO 9 on the silkscreen. Firmware holds the pins. A first job for the button: a long press opens the OTA window, so updates need no power cycle |
+| 8 | The parallel pair (added after the choice) | Unequal cells push amps into each other the moment both are in. One cell backwards shorts the other through the holders' leads, and Q3 cannot stop it, since the good cell powers it | Rules in the project README: a matched pair, out, charged and in together, both the same way round with + marked. The cells' own short protection is the backstop |
+
+Days per cell at 4 h of glow a day (estimate: ring + ~30 mA for the awake S3, ~1 mA asleep with
+the ring switched off, 90% of the cell used down to 3.5 V):
+| Ring, real | Per day | 3,500 mAh cell | 2,500 mAh cell | Two 3,500 in parallel | Two 2,500 |
+| --- | --- | --- | --- | --- | --- |
+| ~60 mA (the old guess; too dim) | ~0.38 Ah | ~8 days | ~6 days | ~16 days | ~12 days |
+| ~130 mA (today's 200 mA cap) | ~0.66 Ah | ~5 days | ~3.5 days | ~9.5 days | ~7 days |
+| ~200 mA (brighter) | ~0.94 Ah | ~3.5 days | ~2.5 days | ~6.5 days | ~5 days |
+
+Holds up: the switch upstream of Q3 (off draws nothing and keeps USB from the cell), Q3 itself, the
+divider with its 100 nF, polarized connectors with the live half recessed, and the bench first.
+
+Settled the same day (Miles, 2026-12-02):
+1. Battery: two cells in parallel (#1), with the pair's rules (#8) in the project README.
+2. USB (#2): D1 blocks it outright, so no rule or interlock is needed. **Correction:** the grill
+   first said a diode would cost about half the cell; that assumed a full 3.3 V rail. In the
+   s3mini's feed only, the S3 runs at ~3.0–3.2 V near the cut, inside its 3.0–3.6 V range.
+3. Under the pot (#3): a printed **coaster** (Miles's idea) the pot sits on, its channel carrying
+   and gripping the lead, a boss closing the drain hole from below; the ring on a separate printed
+   LED holder inside. Feet go.
+4. Joins (#4): **one connector, at the box**; the ring's lead runs ~35–40 cm.
+5. Reuse (#5): the box is the part likely to be reused; the lab's 4-pin lead is in
+   docs/decisions.md (2026-12-02), and **F1**, a 0.5 A resettable fuse, guards its pin 1.
+6. Ring cutoff (#6): fitted from the start; it is automatic, so the ON/OFF stays the only switch
+   a person touches.
+7. Unattended: a hazard table in the project README, "Left alone on a shelf".
 
 ## On hand that helps (inventory/stock.yaml on main, 2026-11-06)
 - `ring-apa102-20-01`: the ring. Bare pads, so 4 wires to solder (G, 5V, DI, CI).
