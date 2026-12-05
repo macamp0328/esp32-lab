@@ -3,26 +3,30 @@
 ## Cart, 2026-12-05 (spec revised 2026-12-02 and 2026-12-05)
 
 Source list: `projects/p006-crystal-ball/README.md`, "Phase 2 plan", table "Buy now" (10 parts),
-with the fixes from `docs/ideas/p006-phase2-review.md` folded in. Bought so far: the holders
-only. Nothing below is on hand (`inventory/stock.yaml` has no toggle switch, JST SM 4-pin, diode or
-fuse; the JST SM on hand is 3-pin).
+with the fixes from `docs/ideas/p006-phase2-review.md` folded in. Bought before this cart: the
+holders. None of the parts below was on hand (`inventory/stock.yaml` had no toggle switch, JST SM
+4-pin, diode or fuse; the JST SM on hand is 3-pin).
 
-Amazon now refuses the agent's browser and automated fetches, so the five new picks were chosen
-from listing titles in search results: **prices, ratings and stock are unseen**. Check each one
-in the cart against the "Check" column.
+Miles built the cart himself (Amazon refuses the agent's browser since 2026-12-05) and chose
+variety kits over single values for three lines, so later projects have the other values. Cart
+reviewed against the spec on 2026-12-05, from the cart page's text:
 
-| # | Part (spec) | Status | Pick | Price | Check |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 18650 holder, 1 cell, open, ×2 | **bought** | HiLetgo 10 pcs, [B00LSG5BKO](https://www.amazon.com/dp/B00LSG5BKO) | $7.99 | measure on arrival (box CAD) |
-| 2 | AO3401A P-FET + SOT-23 adapters (Q1, Q3) | in cart since 11-24 | Bridgold 100 pcs, [B09WN8WP8M](https://www.amazon.com/dp/B09WN8WP8M); DIY-Module 50 adapters, [B0F593FC3F](https://www.amazon.com/dp/B0F593FC3F) | $7.99 + $7.99 | — |
-| 3 | 2N7000 N-FET, TO-92 (Q2) | in cart since 11-24 | whiteeeen 10 pcs, [B09G4B6V5N](https://www.amazon.com/dp/B09G4B6V5N) | $5.99 | — |
-| 4 | Resistors, 1/4 W metal film, 1%: **100k** (R1, R3, R4, R5) and **100 Ω** (R6, R7) | in cart since 11-24 | ELEGOO 525 pcs, 17 values, [B072BL2VX1](https://www.amazon.com/dp/B072BL2VX1) | $9.99 | both values in one kit (the spec: "a small 1% assortment covers both"); the lid lists 100 Ω and 100K |
-| 5 | 100 nF ceramic (across R5) | in cart since 11-24 | 100 pcs 104 monolithic, [B0G49C758F](https://www.amazon.com/dp/B0G49C758F) | $5.98 | — |
-| 6 | Power switch: mini toggle ON-OFF, panel mount, ~6 mm thread, ≥2 A | **add** | Twidec 8 pcs MTS-101-X SPST, 20 cm wires already soldered on, [B07SVWYKG1](https://www.amazon.com/dp/B07SVWYKG1) | unseen | MTS-101 (2 pins, ON-OFF), 5 A at 125 VAC, 6 mm hole. Not a PCB slide switch. The first pick, TWTADE [B07RS9ZSNX](https://www.amazon.com/dp/B07RS9ZSNX), was unavailable on 2026-12-05. Next if this one is too: Taiss 10 pcs [B09KPFJWTW](https://www.amazon.com/dp/B09KPFJWTW), or a 4-pack [B0CGW2B2WJ](https://www.amazon.com/dp/B0CGW2B2WJ) |
-| 7 | JST SM 4-pin pigtail pairs, **22 AWG** | **add** | BTF-LIGHTING 10 pairs, 4-pin JST SM, 22 AWG, ~15 cm, [B0D6R1QD2Z](https://www.amazon.com/dp/B0D6R1QD2Z) | unseen | **4 wires** (not the "4PIN with 3 wires" CCT version), 22 AWG, male + female |
-| 8 | 1N5817 Schottky, DO-41 (D1) | **add** | BOJACK 125 pcs, [B07Q5H1SLY](https://www.amazon.com/dp/B07Q5H1SLY) | ~$12 (amazon.ca) | 1 A, 20 V; ships from Amazon |
-| 9 | Resettable fuse **Bourns MF-R050**, radial (F1) | **add** | Aexit 10 pcs, 60 V 0.5 A radial PPTC, [B07969FY8X](https://www.amazon.com/dp/B07969FY8X) | unseen | same spec, not the Bourns part: 0.5 A hold, 60 V, radial leads. Meter one cold on arrival: 0.41–0.77 Ω matches the MF-R050; a bit higher still works, with a little more drop. The Bourns 50-pack ([B07V21194L](https://www.amazon.com/dp/B07V21194L)) is ~$60, and the single piece (B005T5BO74) has no offers. Next: 10 pcs JK60-050 [B0D737ZR6D](https://www.amazon.com/dp/B0D737ZR6D); the genuine Bourns MF-R050 is ~$0.50 each at DigiKey or Mouser, plus shipping |
-| 10 | 3 A very-fast axial fuse, wire leads, ×2 + spares (F2, F3) | **add** | Littelfuse PICO II 263, 3 A, 5 pcs, [B00EN2FVZA](https://www.amazon.com/dp/B00EN2FVZA) | unseen | 3 A, very fast, axial. If it shows no offer: 10 pcs Littelfuse Pico 3 A, [B0130DKSOQ](https://www.amazon.com/dp/B0130DKSOQ) |
+| # | Part (spec) | In the cart | Price | Review |
+| --- | --- | --- | --- | --- |
+| 1 | 18650 holder, 1 cell, open, ×2 | HiLetgo 10 pcs, [B00LSG5BKO](https://www.amazon.com/dp/B00LSG5BKO) | bought | measure on arrival (box CAD) |
+| 2a | AO3401A P-FET (Q1, Q3) | AO3400/01/02/04/06/07/13/15 kit, 8 values, 160 pcs | $9.99 | ok: ~20 × AO3401 (marked A19T); any AO3401 copy does at ≤0.5 A (review F1). Bonus: the AO3400 (A09T) is a logic-level N-FET, a sure swap for the 2N7000 as Q2 if the bench finds it marginal |
+| 2b | SOT-23 to DIP adapters | 50 pcs SOT23-3 to SIP3, double-sided | $7.99 | ok: 3-pin, fits every part in the FET kit |
+| 3 | 2N7000, TO-92 (Q2) | whiteeeen 10 pcs, [B09G4B6V5N](https://www.amazon.com/dp/B09G4B6V5N) | $5.99 | ok |
+| 4 | Resistors, 1%: **100k** (R1, R3, R4, R5), **100 Ω** (R6, R7) | ELEGOO 525 pcs, 17 values, [B072BL2VX1](https://www.amazon.com/dp/B072BL2VX1) | $9.99 | ok: title says 0 Ω–1 MΩ with extra 100 Ω. Buy once, not Subscribe & Save |
+| 5 | 100 nF ceramic (across R5) | BOJACK 600 pcs, 15 values 10 pF–100 nF, [B07P8N8BW9](https://www.amazon.com/dp/B07P8N8BW9) | $12.99 | ok: 100 nF is its top value (~40 of them). No µF values: the spec's maybes (4.7 µF, 100–220 µF) are not in it |
+| 6 | Mini toggle ON-OFF, 6 mm, ≥2 A | Twidec 8 pcs MTS-101-X, wires soldered on, [B07SVWYKG1](https://www.amazon.com/dp/B07SVWYKG1) | $8.99 | ok: 5 A at 125 VAC, 6 mm hole, 20 cm leads |
+| 7 | JST SM 4-pin pairs, 22 AWG | BTF-LIGHTING 10 pairs, 17 cm, 22 AWG, [B0D6R1QD2Z](https://www.amazon.com/dp/B0D6R1QD2Z) | $11.99 | ok: the RGB version, 4 wires. Write the real colors in the README on arrival |
+| 8 | 1N5817 (D1) | BOJACK 125 pcs, [B07Q5H1SLY](https://www.amazon.com/dp/B07Q5H1SLY) | $5.99 | ok |
+| 9 | 0.5 A resettable fuse, MF-R050 or same spec (F1) | 16 V "plug in" resettable fuse kit, 11 values 0.5–10 A × 5 | $9.99 | ok with a check: "plug in" means through-hole radial leads (as on 16 V PPTC datasheets), and 16 V is far above the cells' 4.2 V. Use the **0.5 A**; it is not the Bourns part, so meter it cold on arrival: 0.41–0.77 Ω matches the MF-R050, a bit higher still works with a little more drop. The 1–10 A values suit 5 V strip feeds later |
+| 10 | 3 A very-fast axial fuse, ×2 (F2, F3) | Heyiarbeit 50 pcs pico, 125 V 3 A, green | $7.99 | ok: green 3 A 125 V picos are the Littelfuse 251 style (0251003), very fast acting, axial wire leads. "Fast blow" in the title is the same job: at 20–40 A any 3 A pico opens at once |
+
+**Cart: $91.90 for 10 lines** (before tax, free delivery, Dec 6–8). Nothing from the spec is
+missing, and the 74AHCT125 and the 100k-only pack are out.
 
 What each part does in p006 (names as in the README's wiring checklist):
 | Part | Uses | Job |
@@ -36,30 +40,22 @@ What each part does in p006 (names as in the README's wiring checklist):
 | Toggle switch | 1 | the box's on/off: cuts both cells from everything |
 | JST SM 4-pin pair | 1 | the one connector between box and ring: the box's ~6 cm tail gets the hidden-contact half (its pin 1 is live), the ring's lead gets the pin half. Spares follow the lab's 4-pin lead |
 | 1N5817 | 1 | **D1**, from the + bus to the s3mini's 5V pin: the cells feed the s3mini, and USB's 5 V can never reach the cells |
-| MF-R050 | 1 | **F1**, in the ring's + line: trips on a pinched or shorted ring lead, then resets itself |
+| 0.5 A resettable fuse | 1 | **F1**, in the ring's + line: trips on a pinched or shorted ring lead, then resets itself |
 | 3 A pico fuse | 2 | **F2, F3**, one in each holder's red lead: blow if one cell goes in backwards (~20–40 A) or something shorts inside the box. One-time, so a blown one means a fault to find |
 
-Already in the cart from 11-24 and **not in the spec**:
-- EDGELEC 100 × 100k ([B07HDG9K8P](https://www.amazon.com/dp/B07HDG9K8P), $5.49): **remove**,
-  the ELEGOO kit has both values.
-- Bridgold 10 × SN74AHCT125N ([B08R6BCSYC](https://www.amazon.com/dp/B08R6BCSYC), $7.99):
-  **remove** (Miles, 2026-12-05). Not for p006 (rated 4.5–5.5 V, the cells give 3.0–4.2 V); buy
-  it with the first 5 V strip project that needs it. p006's own fallback shifter, the SN74LV1T34,
-  stays a maybe: buy it only if 1b flickers.
+On arrival: add each kit to `inventory/stock.yaml` (the leftovers are bench stock), meter one
+0.5 A resettable fuse, and measure the holders and switch for the box CAD.
 
-Known so far: $37.94 for items 2–5 (prices from 11-24), plus the five new lines.
-
-**Add the five new parts in one click** (Amazon asks to confirm, then adds them to the cart):
-<https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B07SVWYKG1&Quantity.1=1&ASIN.2=B0D6R1QD2Z&Quantity.2=1&ASIN.3=B07Q5H1SLY&Quantity.3=1&ASIN.4=B07969FY8X&Quantity.4=1&ASIN.5=B00EN2FVZA&Quantity.5=1>
-
-If the 11-24 items are gone from the cart, this one adds all ten lines (items 2–10):
-<https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B09WN8WP8M&Quantity.1=1&ASIN.2=B0F593FC3F&Quantity.2=1&ASIN.3=B09G4B6V5N&Quantity.3=1&ASIN.4=B072BL2VX1&Quantity.4=1&ASIN.5=B0G49C758F&Quantity.5=1&ASIN.6=B07SVWYKG1&Quantity.6=1&ASIN.7=B0D6R1QD2Z&Quantity.7=1&ASIN.8=B07Q5H1SLY&Quantity.8=1&ASIN.9=B07969FY8X&Quantity.9=1&ASIN.10=B00EN2FVZA&Quantity.10=1>
-
-More fallbacks seen in search, unchecked (the toggle's and F1's are in the table): JST ALAMSCN
-20 pairs 22 AWG ([B09BHTY9PL](https://www.amazon.com/dp/B09BHTY9PL)), smseace 25 pairs 22 AWG
-([B088NP3K6N](https://www.amazon.com/dp/B088NP3K6N)); 1N5817 HUABAN 20 pcs
-([B08MDYNDGW](https://www.amazon.com/dp/B08MDYNDGW)). If the fuses are missing or pricey on
-Amazon, both are stock parts at DigiKey and Mouser (MF-R050; Littelfuse 0263003.MXL).
+Picks considered first and not bought: TWTADE toggle [B07RS9ZSNX](https://www.amazon.com/dp/B07RS9ZSNX)
+(unavailable); Bourns MF-R050 50-pack [B07V21194L](https://www.amazon.com/dp/B07V21194L) (~$60);
+Aexit 10 × 0.5 A PPTC [B07969FY8X](https://www.amazon.com/dp/B07969FY8X); Littelfuse 263 3 A × 5
+[B00EN2FVZA](https://www.amazon.com/dp/B00EN2FVZA); Bridgold 100 × AO3401
+[B09WN8WP8M](https://www.amazon.com/dp/B09WN8WP8M); 100 × 100 nF
+[B0G49C758F](https://www.amazon.com/dp/B0G49C758F). Out of the cart: EDGELEC 100 × 100k
+[B07HDG9K8P](https://www.amazon.com/dp/B07HDG9K8P) (the ELEGOO kit has both values) and Bridgold
+10 × SN74AHCT125N [B08R6BCSYC](https://www.amazon.com/dp/B08R6BCSYC) (Miles, 2026-12-05: not for
+p006, rated 4.5–5.5 V against the cells' 3.0–4.2 V; buy it with the first 5 V strip project).
+p006's own fallback shifter, the SN74LV1T34, stays a maybe: buy it only if 1b flickers.
 
 ## First pass (2026-11-24)
 
