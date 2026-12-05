@@ -343,6 +343,29 @@ parts:
     qty: 1
     source: Monoprice (PID on the torn label starts 58)
     notes: seen 2026-11-06; for pinning strip leads and cable runs to wood
+  - id: perfboard-5x7-01..10
+    model: 5x7 cm FR4 double-sided prototype PCB, tinned
+    specs: 50x70 mm, 2.54 mm pitch, plated through-holes
+    qty: 10
+    source: Amazon B0DQBXGP88
+    date: 2026-11-07
+    notes: >-
+      from Amazon order history (ordered 2026-11-06), not counted on the bench; score and snap
+      along a hole row for smaller boards (p006 phase 2's protoboard is cut from one)
+  - id: pla-esun-darkblue-01
+    model: eSUN PLA+ filament, Dark Blue
+    specs: 1.75 mm, 1 kg spool
+    qty: 1
+    source: Amazon B0834JNT5H
+    date: 2026-11-07
+    notes: from Amazon order history (ordered 2026-11-06); for printer-a1mini-01
+  - id: pla-polymaker-matte-black-01
+    model: Polymaker Panchroma Matte PLA filament, Charcoal Black
+    specs: 1.75 mm, 1 kg spool
+    qty: 1
+    source: Amazon B0D7ZYCVTY
+    date: 2026-11-07
+    notes: from Amazon order history (ordered 2026-11-06); for printer-a1mini-01
 tools:
   - id: soldering-station-01
     model: Aoyue 469 variable power soldering station, 60 W
