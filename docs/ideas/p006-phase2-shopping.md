@@ -46,6 +46,24 @@ What each part does in p006 (names as in the README's wiring checklist):
 On arrival: add each kit to `inventory/stock.yaml` (the leftovers are bench stock), meter one
 0.5 A resettable fuse, and measure the holders and switch for the box CAD.
 
+**Second look, 2026-12-05** (from Miles's screenshots of each listing): every line matches its
+spec; quantities are all 1; the toggle is the "2Pin ON OFF" variant. Added: **2 breadboards**,
+BusBoard BB830 (830 points; the well-known good one, tight contacts), sold by BusBoard. Miles has
+one or two older ones and wants new ones for the bench. Three things to do when the parts arrive:
+- **FET kit (VANXY, 8 types × 20):** half are P-channel (AO3401, 3407, 3413, 3415) and half
+  N-channel (AO3400, 3402, 3404, 3406), and they look the same except for a 4-character code. An
+  AO3400 (A09T) in Q3's place means no reverse guard. Keep each type in its compartment, read the
+  code with a loupe before soldering (**A19T** = AO3401 for Q1 and Q3), and write it on the
+  adapter.
+- **JST SM pigtails (BTF "RGB" version):** the wires are black, blue, red and green (no yellow),
+  and the listing gives no pin map; on RGB strips black is often the + wire. Find pin 1 on the
+  housing, meter each wire to its pin, put red heat-shrink on pin 1's wire, and write the map in
+  the project README before soldering. The meter check (README checklist step 11) catches the rest.
+- **3 A pico fuses (Heyiarbeit):** unbranded, 3.4 stars from 4 ratings, "fast blow". At the
+  20–40 A of a backwards cell any 3 A fuse opens at once, so they do the job; meter one cold (it
+  should read near 0 Ω). The swap, for a fuse with a datasheet: Littelfuse 263 3 A × 5,
+  [B00EN2FVZA](https://www.amazon.com/dp/B00EN2FVZA).
+
 Picks considered first and not bought: TWTADE toggle [B07RS9ZSNX](https://www.amazon.com/dp/B07RS9ZSNX)
 (unavailable); Bourns MF-R050 50-pack [B07V21194L](https://www.amazon.com/dp/B07V21194L) (~$60);
 Aexit 10 × 0.5 A PPTC [B07969FY8X](https://www.amazon.com/dp/B07969FY8X); Littelfuse 263 3 A × 5
