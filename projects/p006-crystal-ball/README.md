@@ -76,7 +76,11 @@ No charging in place: both cells come out together and charge together in Miles'
 Two in parallel: ~7–10 days per charge at today's brightness, against ~3–5 for one (estimate,
 idea note's grill). Drawing with the buy list:
 [p006-phase2-wiring.svg](../../docs/ideas/p006-phase2-wiring.svg); why this shape: the idea note's
-"Design review" and the 2026-12-02 grill.
+"Design review" and the 2026-12-02 grill. Checked part by part against datasheets on 2026-12-03:
+[p006-phase2-review.md](../../docs/ideas/p006-phase2-review.md) (topology right; 2 must fix, 11
+should fix). Its fixes are folded in below (Miles, 2026-12-05): a fuse per cell, 100 Ω on clock
+and data, a meter check before the first switch-on, firmware rules for low cells, and plugging the
+ring only with the switch off.
 
 **One switch.** The ON/OFF on the box is the only switch you touch. The **automatic ring cutoff**
 (Q1 and Q2, on the protoboard; called the "ring switch" before 2026-12-02) is the S3 turning the
@@ -88,12 +92,18 @@ It is fitted from the start.
 | Pin | Signal | Box side | Ring pad | Wire |
 | --- | --- | --- | --- | --- |
 | 1 | + (the cells, after the switch, Q3, the ring cutoff and F1) | F1 | 5V | red |
-| 2 | clock | GPIO 5 | CI | yellow |
-| 3 | data | GPIO 4 | DI | green |
+| 2 | clock | GPIO 5, through R6 100 Ω | CI | yellow |
+| 3 | data | GPIO 4, through R7 100 Ω | DI | green |
 | 4 | ground | GND | G | black |
 
-- Connector: **JST SM 4-pin**, the latching inline connector on APA102 strips, ~3 A. The 3-pin
-  version is on hand (`jst-sm-3pin-01..20`), and `crimper-icrimp-01` crimps its pins.
+- **Plug and unplug the ring only with the switch OFF** (write it on the tail's tag). JST SM's
+  four contacts are the same length, so ground can meet last, and a lit ring's current then
+  returns through DI and CI into the S3's pins. R6 and R7 make a slip survivable, not a habit.
+- **Pin 1 is a supply output.** Never plug LEDs with their own supply into the tail: Q1's body
+  diode would let them charge the cells (decisions.md, 2026-12-02).
+- Connector: **JST SM 4-pin**, the latching inline connector on APA102 strips, ~3 A, for 22–28
+  AWG wire. The 3-pin version is on hand (`jst-sm-3pin-01..20`), and `crimper-icrimp-01` crimps
+  its pins.
 - The box tail (~6 cm) has the half with hidden contacts, since its pin 1 is live; the ring's lead
   ends in the half with pins. Pigtail colors vary by seller: the pin number is what counts; write
   the real colors here when they arrive, and tag both halves.
@@ -104,53 +114,78 @@ It is fitted from the start.
   inside the box hole holds the tail.
 
 **Wiring checklist** (bench first, then the protoboard; * = proposed pin, not in board.h yet)
-1. Both holders the same way round, + marked. Both **−** leads (black) → ground.
-2. Both **+** leads (red) joined → the **power switch**; the switch's other lug (red) → **Q3**
-   drain. Q3 gate → ground; Q3 source is the **+ bus**.
+1. Both holders the same way round, + marked. Both **−** leads (black) → ground. In each **+**
+   lead (red), close to its holder: **F2**, **F3**, a 3 A very-fast fuse with wire leads,
+   soldered in like a resistor.
+2. Both **+** leads, after their fuses, joined → the **power switch**; the switch's other lug
+   (red) → **Q3** drain. Q3 gate → ground; Q3 source is the **+ bus**.
 3. + bus → **D1** (1N5817, its band toward the s3mini) → s3mini **5V** pin. s3mini **GND** →
    ground.
 4. Cell sense: + bus → R4 100k → **GPIO 1** * → R5 100k → ground; 100 nF across R5.
 5. Ring cutoff: + bus → Q1 source; R1 100k from + bus to Q1 gate; Q2 drain → Q1 gate, Q2 source →
    ground, Q2 gate → **GPIO 2** *; R3 100k from Q2 gate to ground.
-6. Q1 drain → **F1** (resettable fuse, 0.5 A hold) → the tail's pin 1.
+6. Q1 drain → **F1** (resettable fuse, Bourns MF-R050) → the tail's pin 1. F1 stands on the
+   protoboard with ~5 mm of air to any printed wall: once tripped it runs hot (~0.75 W) until the
+   ring cutoff turns off.
 7. Button: one leg (white) → **GPIO 9** *, the other (black) → ground. No resistor: the S3's own
    pull-up holds it high, and a press reads low.
-8. Box tail (~6 cm, hidden-contact half): F1 → pin 1 red, **GPIO 5** → pin 2 yellow, **GPIO 4** →
-   pin 3 green, ground → pin 4 black.
+8. Box tail (~6 cm, hidden-contact half): F1 → pin 1 red, **GPIO 5** → **R6** 100 Ω → pin 2
+   yellow, **GPIO 4** → **R7** 100 Ω → pin 3 green, ground → pin 4 black. R6 and R7 sit at the
+   box end: they tame ringing on the long clock line and limit the current if a live plug or a
+   crossed wire reaches the S3's pins.
 9. Ring lead (~35–40 cm, pin half at the box end): ring **5V** → pin 1, **CI** → pin 2, **DI** →
    pin 3, **G** → pin 4; CO and DO stay bare.
-10. Only if WiFi resets show up on low cells: ≤220 µF across the s3mini's 5V and GND (not the
-    1000 µF on hand: it can trip the cells' protection at switch-on).
+10. Only if WiFi resets show up on low cells: 100–220 µF across the s3mini's 5V and GND.
+11. **Meter check before the first switch-on** (five minutes with `multimeter-01`): switch **off**,
+    ring unplugged.
+    - Continuity from the box to the ring's pads through the mated pair: 1 → 5V, 2 → CI, 3 → DI,
+      4 → G.
+    - No continuity from pin 1 to pins 2, 3 or 4.
+    - + bus to ground reads ~200 kΩ (the divider), not a short.
+    - Switch on, ring still unplugged: pin 1 reads 0 V (ring cutoff off); pins 2 and 3 ~0 V.
+    - Switch off, plug the ring in, switch on.
 
-On the protoboard: Q3, D1, the divider, the ring cutoff, F1, the tail's solder points, and female
-header sockets for the s3mini so it unplugs (the dual-row strips on hand work, one row each). The
-switch and the button sit on the box wall, on short wires.
+On the protoboard: Q3, D1, the divider, the ring cutoff, F1, R6, R7, the tail's solder points, and
+female header sockets for the s3mini so it unplugs (the dual-row strips on hand work, one row
+each). F2 and F3 sit in the holders' leads. The switch and the button sit on the box wall, on
+short wires.
 
 **USB:** the s3mini's 5V pin is USB's power line, with no diode on the board. D1 is that diode:
 the cells feed the s3mini, but USB's 5 V can never reach the cells, switch on or off. With the
-switch off and USB in, only the s3mini runs (the ring stays dark; the divider reads ~0 V). Habit on
-the bench anyway: switch off, then plug in. Updates go over WiFi, and switching on opens the OTA
-window. D1 drops ~0.2–0.35 V, so near the 3.5 V cut the S3 runs at ~3.0–3.2 V, inside its
-3.0–3.6 V range (the bench measures it).
+switch off and USB in, only the s3mini runs and the ring stays dark; D1's tiny leakage floats the
++ bus anywhere from ~0.5 to ~4.5 V, so the firmware tells "no cells" with a load test (Firmware 1).
+Habit on the bench anyway: switch off, then plug in. Updates go over WiFi, and switching on opens
+the OTA window. D1 drops ~0.2–0.35 V: near the 3.5 V cut the S3 runs at ~3.2 V with WiFi off, but a
+WiFi burst dips it to ~3.0 V (2.85 V worst), under its 3.0 V minimum, so no WiFi at or below the
+~3.65 V warn (Firmware 2). A TI LM66100 ideal diode replaces D1 only if the bench says so.
 
 **Two cells in parallel, the rules** (the 18650 plan, 2026-11-09, item 3)
 1. A matched pair: same model and age, both healthy (resting 3.0–4.2 V, and the self-discharge
    check in "Facts from Miles").
-2. Out together, charged together to full, in together. A full cell next to a half-empty one
-   pushes amps into it the moment both are in, switch or not.
-3. Both the same way round. One backwards shorts the other cell through the holders' leads; Q3
-   cannot stop that (the good cell powers it), so only the cells' own short protection trips.
+2. Out together, charged together to full, in together, **within 0.05 V** of each other on the
+   meter before the second goes in. A full cell next to an empty one pushes 3–6 A into it the
+   moment both are in, switch or not.
+3. Both the same way round. One backwards puts the two cells in series across the holders' leads,
+   ~20–40 A; Q3 cannot stop that. F2 and F3 blow in about a millisecond (a good-brand cell's own
+   protection may not trip until tens of amps).
+4. A check each time they come out: measure each cell, and again after a day apart. A cell that
+   ends more than ~0.05 V below its partner is out, and the pair is split: in a pair, a cell with
+   a slow internal leak is fed by its partner, and nothing in the circuit stops that.
 
 ### Left alone on a shelf (asked 2026-12-02)
 | Hazard | What stops it |
 | --- | --- |
 | Overcharge | nothing charges in the box: the cells charge out of it, in the 18650 charger. USB cannot reach them (D1). Backstop: each cell's own overcharge cut (~4.25–4.3 V) |
-| Over-discharge | firmware warn at ~3.65 V, cut at ~3.5 V with the ring cutoff off and the S3 asleep (below). Backstop: each cell's own cut at ~2.5 V |
-| A pinched or shorted lead | the lead lies in the coaster's channel, not under the concrete; it carries power only while glowing (ring cutoff); F1 opens at ~1 A; a hard short also trips the cells' protection |
-| A cell in backwards | Q3 keeps the board and ring safe. One of the pair backwards shorts the other: the cells' protection trips. Both holders marked the same way round |
-| Heat | nothing in the box runs warm: ~0.1 A per cell while glowing, about 1/30 of a cell's rating, and the s3mini's regulator no longer carries the ring |
-| A tired or damaged cell | no circuit fixes this one: a matched pair that passes the self-discharge check, or a new name-brand pair |
+| Over-discharge | firmware warn at ~3.65 V, cut at ~3.5 V with the ring cutoff off and the S3 asleep (below). Backstop: each cell's own cut at ~2.3–2.5 V. After the cut the orb stays dark: dark for more than a week means switch off and charge; a cell under 2.0 V after a long stay is recycled, not charged |
+| A pinched or shorted lead | the lead lies in the coaster's channel, not under the concrete; it carries power only while glowing (ring cutoff). A hard short (~4–6 A, held down by F1's own resistance) trips F1 in under ~4 s; between 0.5 and 1 A it may never trip. The cells' protection will **not** trip on a lead short (2–3 A per cell): F1 is the only stop, and it runs hot until the cutoff turns off, so it stands clear of the walls |
+| A cell in backwards | both backwards: Q3 stays off and D1 keeps the s3mini safe. One of the pair backwards: the two cells short into each other (~20–40 A) and F2, F3 blow, whatever the cells' brand. Both holders marked the same way round |
+| Heat | nothing in the box runs warm: ~0.1 A per cell while glowing, about 1/30 of a cell's rating, and the s3mini's regulator no longer carries the ring. Faults aside: a tripped F1 (above) |
+| A tired or damaged cell | no circuit fixes this one: a matched pair that passes the self-discharge check, or a new name-brand pair. In a pair a leaking cell is fed by its partner: the check each time they come out finds it (parallel rule 4) |
 | Charging | the riskiest hour, and outside the box: charge while someone is home, on a hard surface, in the 18650 charger |
+| A short inside the box | F2, F3; wires clamped where the lid closes |
+| Plugging the ring with the switch on | the rule: switch off first (on the tag); R6, R7 limit the damage |
+| LEDs with their own supply on the box tail | pin 1 is an output: the tag and decisions.md say never |
+| A firmware bug driving full white | the FastLED cap; behind it F1, slowly (full white is up to ~1.1 A, right at F1's trip) |
 
 With these, the orb on the shelf is in line with a flashlight or a power bank left on a shelf,
 without the power bank's charging circuit.
@@ -161,20 +196,26 @@ without the power bank's charging circuit.
 | 1 | 18650 holder, **1 cell, open**, wire leads or PCB pins, **×2** | two cells in parallel, one holder each, leads joined (the cart's pick is a 10-pack); the switch, not the holder, turns them off | 1 cell only: 2-slot holders are often wired in **series** (7.4 V), which would kill the ring (5.5 V max) and the s3mini's regulator (6 V max). Must fit **protected** cells, ~70 mm: the listing says "protected" or "button top", or gives 70 mm+ inside |
 | 2 | AO3401A P-FET (SOT-23), SOT-23 to DIP adapter boards | Q3: a cell put in backwards stays harmless. Q1: the ring cutoff | packs are cheap; spares cover a slip of the iron |
 | 3 | 2N7000 N-FET (TO-92) | Q2, drives Q1 from GPIO 2 | |
-| 4 | 100k resistors, 1/4 W metal film | R1, R3 (ring cutoff), R4, R5 (cell sense) | |
+| 4 | Resistors, 1/4 W metal film, 1%: **100k** and **100 Ω** | 100k: R1, R3 (ring cutoff), R4, R5 (cell sense). 100 Ω: R6, R7 (clock and data) | two values now: a small 1% assortment covers both |
 | 5 | 100 nF ceramic capacitors | across R5: a steady cell reading | |
 | 6 | **Power switch:** mini toggle, ON-OFF (SPST, or SPDT using two lugs), panel mount, ~6 mm thread | the one switch, on the box, in the + line between the holders and Q3 | rated 2 A or more (peak draw stays under 1 A); not a tiny PCB slide switch, often 0.3–0.5 A |
-| 7 | **JST SM 4-pin pigtail pairs**, 20–22 AWG | the box tail and the ring lead's end; spares for the box's next LEDs | **4-pin** (the ones on hand are 3-pin); "pairs" = both halves |
+| 7 | **JST SM 4-pin pigtail pairs**, **22 AWG** | the box tail and the ring lead's end; spares for the box's next LEDs | **4-pin** (the ones on hand are 3-pin); "pairs" = both halves; 22 AWG is the top of JST's range ("20 AWG" listings are clones or mislabels) |
 | 8 | **1N5817 Schottky diode** (DO-41) | D1: USB never reaches the cells | 1 A, 20 V; the lowest drop of the 1N581x family |
-| 9 | **Resettable fuse (PTC)**, 0.5 A hold, radial | F1: the ring lead opens at ~1 A if pinched or shorted; guards the box when it drives other LEDs | "0.5 A hold, ~1 A trip", 6 V or more |
+| 9 | **Resettable fuse (PTC): Bourns MF-R050**, radial | F1: trips on a pinched or shorted ring lead; guards the box when it drives other LEDs | MF-R050 or the same spec (0.5 A hold, 1 A trip, 0.41–0.77 Ω): a named part, so its resistance and heat are known |
+| 10 | **3 A very-fast fuse, axial, wire leads, ×2 + spares** (e.g. Littelfuse 0263003, "pico") | F2, F3: one in each holder's red lead, before they join | 3 A, very fast, wire leads; a blown one means a fault to find, not a fuse to swap blindly |
 
 Items 1–5 and a 74AHCT125 pack sat in the Amazon cart on 2026-11-24, not ordered (shopping notes:
-`docs/ideas/p006-phase2-shopping.md` on branch `claude/p006-shopping-f4c716`); 6–9 are new.
+`docs/ideas/p006-phase2-shopping.md` on branch `claude/p006-shopping-f4c716`); 6–10 are new, and 4
+now has a second value.
 
-**Maybe:** 74AHCT125 (in the cart; only if the data flickers on a full cell); a panel-mount
-momentary button (with the box: a tactile from `switches-tact-kit-01` does the bench); AM312 PIR
-(if presence goes that way); a capacitor ≤220 µF (if WiFi resets on low cells); a new matched
-pair of name-brand protected 18650s, if the spares' age or history is unknown.
+**Maybe:** a level shifter, only if the data flickers on a full cell: **2 × SN74LV1T34** (SOT-23-5,
+1.6–5.5 V) on 5- or 6-pin SOT-23 adapters, one each for clock and data. The 74AHCT125 in the cart
+is rated 4.5–5.5 V, outside the cells' 3.0–4.2 V: keep it for 5 V strips (M3, M4), not p006. A
+4.7 µF 0603 ceramic (≥6.3 V) for the ring's empty C1 footprint, if the full 40 cm lead glitches. A
+TI LM66100 ideal diode on an SC-70-6 adapter, only if the 3V3 pin fails the low-cell check. A
+panel-mount momentary button (with the box: a tactile from `switches-tact-kit-01` does the bench);
+AM312 PIR (if presence goes that way); a 100–220 µF capacitor (if WiFi resets on low cells); a new
+matched pair of name-brand protected 18650s, if the spares' age or history is unknown.
 
 **On hand, no buy:** the cells and 18650 chargers; 10 × 5×7 cm protoboards (Nov 6 order, not in
 stock.yaml yet); tactile buttons; female header strips; silicone wire in red, black, green,
@@ -186,19 +227,23 @@ Three layers, the first doing the work:
 | --- | --- | --- | --- |
 | 1. Firmware, reading the divider | ~3.65 V warn, ~3.5 V cut | warn: in the evening window, a short dim red pulse (~2 s, every ~30 s) instead of the glow, so you swap the cells (Miles ok, 2026-11-23). Cut: the ring cutoff off, S3 in deep sleep until the switch goes off and on | ~1 mA (the s3mini's own RGB LED and regulator idle; the divider ~20 µA) |
 | 2. Automatic ring cutoff | with layer 1 | without it the dark ring keeps drawing (~14 mA by the datasheet at 5 V), and layer 1 only saves the S3 | — |
-| 3. The cells' own protection | ~2.5 V (typical; the wrap or datasheet gives it) | cuts the cell off entirely; a backstop, not the plan | µA |
+| 3. The cells' own protection | ~2.3–2.5 V (the wrap or datasheet gives it) | cuts the cell off entirely; a backstop, not the plan | µA |
 
 3.5 V is also where the s3mini's regulator starts to sag in WiFi bursts, so the cut costs little
-charge. Below 3.5 V a cell has ~5% left: at ~1 mA after the cut, roughly a week before layer 3
-trips (estimate). A cell left in after that is still recoverable; most chargers wake a tripped
-protected cell. Switched off, nothing draws: switch off when the orb is put away.
+charge. Below 3.5 V the pair has ~350 mAh left: at ~1 mA after the cut, roughly two weeks before
+layer 3 trips (estimate). Dark for more than a week: switch off and charge. Most chargers wake a
+tripped protected cell; one under 2.0 V after a long stay is recycled, not charged. Switched off,
+nothing draws: switch off when the orb is put away.
 
 **Build, bench first** (unhoused until the circuit and parts are proven)
-1. Phase 1b, once the parts come: the cells, holders, switch and Q3 on the breadboard feeding only
-   the ring, the s3mini still on laptop USB, grounds joined. Answers brightness, color and data on
-   a full cell, and the dark draw.
-2. The whole checklist on the breadboard, the s3mini on the cells (USB out), the ring through its
-   ~40 cm lead and the box tail; the button on a tactile from the kit.
+1. Phase 1b, once the parts come: the cells, holders, F2, F3, switch, Q3 and F1 on the breadboard
+   feeding only the ring, the s3mini still on laptop USB, grounds joined. Answers brightness, color
+   and data on a full cell, and the dark draw. Habit: switch the cells off before unplugging,
+   resetting or flashing the s3mini; with DI and CI floating, noise can clock in full white, which
+   damages the ring.
+2. The whole checklist on the breadboard, the meter check (step 11) before the first switch-on,
+   then the s3mini on the cells (USB out), the ring through its ~40 cm lead and the box tail; the
+   button on a tactile from the kit.
 3. The protoboard, then a soak of a few days on the bench.
 4. Then the prints, in [cad/](cad/README.md), three parts (Miles's split, 2026-12-02):
    - **LED holder**, inside the pot on its floor: the post's seat holds the ring just under the
@@ -219,13 +264,16 @@ protected cell. Switched off, nothing draws: switch off when the orb is put away
 | The pot's bottom diameter | tape measure | the ring tail's length (connector just past the edge) |
 | Holders, cells, switch, protoboard, drain hole; the pot's bottom (flat or a foot ring, its diameter) | calipers, once the parts arrive | the box's size: [cad/README.md](cad/README.md) "Measure" |
 | Ring dark draw | phase 1b, multimeter in series on red | what the ring cutoff saves; the days-per-charge estimate |
-| The S3's 3V3 pin at a 3.5 V cell, WiFi on | bench, multimeter (behind D1) | stays ≥3.0 V, or the cut moves up to ~3.6 V |
-| Brightness, color and data on a full cell | phase 1b, a fresh 4.2 V cell | `GLOW_BRIGHTNESS` and `POWER_MAX_MA`; whether the 74AHCT125 is needed |
+| The S3's 3V3 pin at a 3.65 V and a 3.5 V cell, WiFi on | bench, multimeter (behind D1) | stays ≥3.0 V; if not, the cut moves up, or an LM66100 replaces D1 |
+| Brightness, color and data on a full cell | phase 1b, a fresh 4.2 V cell | `GLOW_BRIGHTNESS` and `POWER_MAX_MA`; whether the SN74LV1T34 or the ring's C1 is needed |
+| The + bus, switch off, USB in | bench, multimeter | the firmware's "no cells" check (D1's leakage on this diode) |
+| Cell sense against the meter, near 3.6 V | bench, meter on the cells and the ADC reading | the calibration, so the warn and cut land where meant (±100 mV uncalibrated) |
+| Q1's gate with the ring on; Q3's drop with the ring lit; F1 cold | bench, multimeter | under 0.3 V; under 50 mV; 0.41–0.77 Ω |
 | s3mini deep-sleep draw | bench, multimeter in series | runtime; whether ~1 mA holds |
 | Days per charge | first two weeks on the pair | warn and cut voltages, charge interval |
 
 **Facts from Miles**
-1. Cells: how many, brand/mAh on the wrap, resting voltage of each (3.0–4.2 V keep; under 2.5 V,
+1. Cells: how many, brand/mAh on the wrap (it sets how hard their protection trips), resting voltage of each (3.0–4.2 V keep; under 2.5 V,
    dented or swollen: recycle), and which two make a matched pair. Self-discharge check: charge
    both to 4.2 V, rest a week, and each should still read ~4.1 V or more; one that drops faster,
    or warms in the charger, is out. ~~Length~~: ~70 mm, protected (2026-11-23).
@@ -245,19 +293,33 @@ protected cell. Switched off, nothing draws: switch off when the orb is put away
 6. ~~Switch, button, leads~~: one on/off switch that cuts the cells, one button for later, and
    one connector at the box, the ring's lead along a printed coaster's channel (Miles, 2026-12-02).
 7. The button's job (later).
+8. ~~The 2026-12-03 review's fixes~~: F2, F3; R6, R7; the SN74LV1T34 as p006's fallback; the
+   firmware rules below; plugging only with the switch off (Miles, 2026-12-05).
 
 **Firmware, no parts**
-1. Cell readout, warn (red pulse) and cut, with a margin so it does not flap at the edge. A
-   reading near 0 V means USB with the switch off: no cells, so no warning.
-2. Ring cutoff on and off; DI and CI held low while the ring is off.
-3. Deep sleep between glows, waking on the RTC timer; NTP once a day on a short wake. Today's
+1. Cell readout **first at every boot**, before the boot glow and WiFi, with the ring off or at a
+   fixed level so the reading doesn't jump with the glow. 16+ reads averaged; calibrated once
+   against the meter near 3.6 V. Warn (red pulse) and cut, with a margin so it does not flap at the
+   edge. "No cells" (switch off, USB in): the bus floats on D1's leakage, so a load test: ring
+   cutoff on for ~5 ms (a dark ring, ~10–14 mA), read again; real cells hold, leakage collapses to
+   ~0 V.
+2. **No WiFi at or below the ~3.65 V warn** (no NTP, no OTA window): near the cut a WiFi burst
+   takes the S3 under its 3.0 V minimum.
+3. Ring cutoff on and off; DI and CI held low while the ring is off; GPIO 4 and 5 at the lowest
+   drive strength.
+4. Deep sleep between glows, waking on the RTC timer; NTP once a day on a short wake. Today's
    firmware keeps WiFi on all day (~50–100 mA, estimated): two to four days on the pair.
-4. An OTA window: WiFi and OTA for ~5 min after power-up, so switching off and on opens it. Once
-   the board sleeps, nothing else can reach it.
-5. `DEMO_MODE 0` with the chosen pattern(s); `POWER_VOLTS` ~3.7 on the cells.
-6. Presence, once decided.
-7. The button on GPIO 9 *: internal pull-up, debounced, a `button` event (short and long press).
-   GPIO 9 can wake the S3 from deep sleep, so a press can reach a sleeping orb. Its job later.
+5. An OTA window: WiFi and OTA for ~5 min after power-up (above the warn), so switching off and on
+   opens it. Once the board sleeps, nothing else can reach it.
+6. `DEMO_MODE 0` with the chosen pattern(s). `POWER_VOLTS` **stays 5** on the cells: FastLED takes
+   whole volts and models every channel at 5 V, so 3 or 4 would only dim it; brightness is
+   `POWER_MAX_MA`'s job.
+7. Presence, once decided.
+8. The button on GPIO 9 *: internal pull-up, debounced, a `button` event (short and long press).
+   GPIO 9 can wake the S3 from deep sleep (the RTC pull-up, RTC peripherals kept on), so a press
+   can reach a sleeping orb. Its job later.
+9. Optional: if the bus sags hard in the first seconds after Q1 turns on (a short through F1 pulls
+   ~4–6 A), turn Q1 off until the switch is cycled and log `err` `short`.
 
 **Admin (Miles's ok)**
 1. Add the cells and chargers to `inventory/stock.yaml`, and 720c's move from p005 to p006.

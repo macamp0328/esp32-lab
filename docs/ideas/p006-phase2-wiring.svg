@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1364" width="1000" height="1364" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1440" width="1000" height="1440" font-family="Helvetica, Arial, sans-serif" font-size="14">
   <style>
     .box { fill: #f6f7f9; stroke: #333; stroke-width: 1.5; }
     .opt { fill: none; stroke: #777; stroke-width: 1.5; stroke-dasharray: 6 4; }
@@ -17,9 +17,9 @@
     .conn { fill: #e9ecef; stroke: #333; stroke-width: 1.5; }
     .sock { fill: #ffffff; stroke: #333; stroke-width: 1.5; }
   </style>
-  <rect width="1000" height="1364" fill="#ffffff"/>
+  <rect width="1000" height="1440" fill="#ffffff"/>
 
-  <text x="20" y="32" class="title">p006 crystal ball · phase 2, layout B revised 2026-12-02 (nothing bought yet)</text>
+  <text x="20" y="32" class="title">p006 crystal ball · phase 2, layout B, 2026-12-05 (nothing bought yet)</text>
   <text x="20" y="54" class="small">A dot means joined. Bars = ground. * = proposed pin: it needs a BOARD_* name in boards/s3mini/board.h first (stop-and-ask).</text>
 
   <!-- zones -->
@@ -30,19 +30,27 @@
 
   <!-- holder -->
   <rect x="25" y="96" width="180" height="104" rx="6" class="box"/>
-  <text x="115" y="116" text-anchor="middle" class="h">Two cells, parallel</text>
-  <rect x="34" y="124" width="162" height="24" rx="9" fill="#e9ecef" stroke="#333" stroke-width="1.2"/>
-  <rect x="34" y="154" width="162" height="24" rx="9" fill="#e9ecef" stroke="#333" stroke-width="1.2"/>
+  <text x="100" y="116" text-anchor="middle" class="h">Two cells, parallel</text>
+  <rect x="34" y="124" width="130" height="24" rx="9" fill="#e9ecef" stroke="#333" stroke-width="1.2"/>
+  <rect x="34" y="154" width="130" height="24" rx="9" fill="#e9ecef" stroke="#333" stroke-width="1.2"/>
   <text x="40" y="141" class="pin">−</text>
-  <text x="184" y="141" class="pin">+</text>
+  <text x="152" y="141" class="pin">+</text>
   <text x="40" y="171" class="pin">−</text>
-  <text x="184" y="171" class="pin">+</text>
-  <text x="115" y="140" text-anchor="middle" class="small">18650, protected</text>
-  <text x="115" y="170" text-anchor="middle" class="small">18650, protected</text>
-  <text x="115" y="194" text-anchor="middle" class="small">a matched pair</text>
+  <text x="152" y="171" class="pin">+</text>
+  <text x="97" y="140" text-anchor="middle" class="small">18650, protected</text>
+  <text x="97" y="170" text-anchor="middle" class="small">18650, protected</text>
+  <text x="100" y="195" text-anchor="middle" class="small">a matched pair</text>
   <polyline points="34,136 28,136 28,166 34,166" class="w" stroke="#222"/>
   <polyline points="28,166 28,214" class="w" stroke="#222"/>
-  <polyline points="196,136 204,136 204,166 196,166" class="w" stroke="#d62828"/>
+  <polyline points="164,136 170,136" class="w" stroke="#d62828"/>
+  <polyline points="164,166 170,166" class="w" stroke="#d62828"/>
+  <polyline points="190,136 204,136 204,166 190,166" class="w" stroke="#d62828"/>
+  <rect x="170" y="131" width="20" height="10" rx="2" fill="#fff" stroke="#222" stroke-width="1.8"/>
+  <line x1="170" y1="136" x2="190" y2="136" stroke="#222" stroke-width="1.2"/>
+  <rect x="170" y="161" width="20" height="10" rx="2" fill="#fff" stroke="#222" stroke-width="1.8"/>
+  <line x1="170" y1="166" x2="190" y2="166" stroke="#222" stroke-width="1.2"/>
+  <text x="180" y="128" text-anchor="middle" class="h2" font-size="11">F2</text>
+  <text x="180" y="184" text-anchor="middle" class="h2" font-size="11">F3</text>
   <polyline points="16,214 40,214" class="t"/>
   <polyline points="21,219 35,219" class="t"/>
   <polyline points="25,224 31,224" class="t"/>
@@ -130,6 +138,10 @@
   <polyline points="245,380 640,380" fill="none" stroke="#f2c200" stroke-width="3.5" stroke-linecap="round"/>
   <polyline points="245,410 640,410" class="w" stroke="#2a9d3a"/>
   <polyline points="245,440 640,440" class="w" stroke="#222"/>
+  <rect x="520" y="374" width="30" height="12" rx="2" fill="#fff" stroke="#222" stroke-width="2"/>
+  <rect x="520" y="404" width="30" height="12" rx="2" fill="#fff" stroke="#222" stroke-width="2"/>
+  <text x="535" y="370" text-anchor="middle" class="lbl">R6 100 Ω</text>
+  <text x="535" y="400" text-anchor="middle" class="lbl">R7 100 Ω</text>
 
   <!-- button -->
   <polyline points="245,470 300,470" fill="none" stroke="#555" stroke-width="6" stroke-linecap="round"/>
@@ -148,8 +160,9 @@
   <text x="408" y="497" class="small">its job comes later</text>
 
   <!-- box wall and tail -->
-  <text x="664" y="312" text-anchor="middle" class="small">box tail</text>
-  <text x="664" y="326" text-anchor="middle" class="small">~6 cm</text>
+  <text x="664" y="298" text-anchor="middle" class="small">box tail ~6 cm</text>
+  <text x="664" y="312" text-anchor="middle" class="warn">plug only with</text>
+  <text x="664" y="326" text-anchor="middle" class="warn">the switch OFF</text>
   <rect x="640" y="336" width="28" height="118" rx="3" class="sock"/>
   <circle cx="654" cy="350" r="4" fill="#333"/>
   <circle cx="654" cy="380" r="4" fill="#333"/>
@@ -158,8 +171,8 @@
 
   <!-- ring lead -->
   <rect x="670" y="336" width="24" height="118" rx="3" class="conn"/>
-  <text x="776" y="312" text-anchor="middle" class="small">ring lead, ~35–40 cm,</text>
-  <text x="776" y="326" text-anchor="middle" class="small">along the coaster's channel</text>
+  <text x="790" y="312" text-anchor="middle" class="small">ring lead ~35–40 cm,</text>
+  <text x="790" y="326" text-anchor="middle" class="small">in the coaster's channel</text>
   <polyline points="694,350 878,350" class="w" stroke="#d62828"/>
   <polyline points="694,380 878,380" fill="none" stroke="#7a6000" stroke-width="6" stroke-linecap="round"/>
   <polyline points="694,380 878,380" fill="none" stroke="#f2c200" stroke-width="3.5" stroke-linecap="round"/>
@@ -253,7 +266,7 @@
     <polyline points="527,656 533,656" class="t"/>
     <text x="420" y="684" class="small">Off: the cells are cut from everything.</text>
     <text x="420" y="700" class="small">On, right way round: Q3 on, ~0.05 Ω;</text>
-    <text x="420" y="716" class="small">backwards: Q3 off, nothing sees it.</text>
+    <text x="420" y="716" class="small">both backwards: Q3 off, D1 blocks.</text>
     <text x="420" y="732" class="small">D1, + bus → 5V pin: USB never reaches</text>
     <text x="420" y="748" class="small">the cells, switch on or off.</text>
 
@@ -281,8 +294,8 @@
     <polyline points="747,694 753,694" class="t"/>
     <text x="768" y="664" class="small">100 nF</text>
     <text x="650" y="722" class="small">~20 µA while on. GPIO 1 reads half</text>
-    <text x="650" y="738" class="small">the cells' voltage; near 0 V means</text>
-    <text x="650" y="754" class="small">USB with the switch off.</text>
+    <text x="650" y="738" class="small">the cells' voltage. Switch off, USB in:</text>
+    <text x="650" y="754" class="small">it floats; a load test tells "no cells".</text>
   </g>
 
   <!-- low-cell protection -->
@@ -291,38 +304,43 @@
   <text x="20" y="874" class="note">1 · Firmware, reading GPIO 1: at ~3.65 V, dim red pulses in the evening instead of the glow: swap the cells.</text>
   <text x="36" y="892" class="small">At ~3.5 V: ring off, and the S3 sleeps until the switch goes off and on (~1 mA left).</text>
   <text x="20" y="916" class="note">2 · Automatic ring cutoff: makes that "off" real; without it a dark ring keeps drawing (~14 mA by the datasheet).</text>
-  <text x="20" y="940" class="note">3 · The cells' own protection, ~2.5 V: cuts a cell off; a backstop, not the plan.</text>
+  <text x="20" y="940" class="note">3 · The cells' own protection, ~2.3–2.5 V: cuts a cell off; a backstop, not the plan.</text>
   <text x="20" y="960" class="small">Switched off, nothing draws: switch off when the orb is put away.</text>
 
   <!-- buy list -->
   <line x1="20" y1="978" x2="980" y2="978" stroke="#ccc" stroke-width="1"/>
   <text x="20" y="1002" class="h">Buy</text>
-  <text x="58" y="1002" class="small">(1–5 sat in the Amazon cart on 2026-11-24, not ordered; 6–9 are new)</text>
+  <text x="58" y="1002" class="small">(1–5 sat in the Amazon cart on 2026-11-24, not ordered; 6–10 are new)</text>
   <text x="20" y="1026" class="note">1 · 18650 holders ×2: 1 cell each, open, wire leads</text>
   <text x="520" y="1026" class="small">fit protected ~70 mm cells; leads joined in parallel (2-slot ones are often series)</text>
   <text x="20" y="1048" class="note">2 · AO3401A P-FET (SOT-23), SOT-23 to DIP adapter boards</text>
-  <text x="520" y="1048" class="small">Q3 reverse guard, Q1 ring switch; adapters for hand soldering</text>
+  <text x="520" y="1048" class="small">Q3 reverse guard, Q1 ring cutoff; adapters for hand soldering</text>
   <text x="20" y="1070" class="note">3 · 2N7000 N-FET (TO-92)</text>
   <text x="520" y="1070" class="small">Q2; it only sinks ~40 µA, so the 3.3 V pin drives it fine</text>
-  <text x="20" y="1092" class="note">4 · 100k resistors, 1/4 W metal film</text>
-  <text x="520" y="1092" class="small">R1, R3 (ring switch) and R4, R5 (cell sense)</text>
+  <text x="20" y="1092" class="note">4 · Resistors, 1% metal film: 100k and 100 Ω</text>
+  <text x="520" y="1092" class="small">100k: R1, R3, R4, R5 · 100 Ω: R6, R7 (clock, data)</text>
   <text x="20" y="1114" class="note">5 · 100 nF ceramic capacitors</text>
   <text x="520" y="1114" class="small">across R5: a steady cell reading</text>
   <text x="20" y="1136" class="note">6 · Power switch: mini toggle, ON-OFF, panel mount, rated 2 A or more</text>
   <text x="520" y="1136" class="small">not a tiny PCB slide switch (often 0.3–0.5 A)</text>
-  <text x="20" y="1158" class="note">7 · JST SM 4-pin pigtail pairs (20–22 AWG)</text>
+  <text x="20" y="1158" class="note">7 · JST SM 4-pin pigtail pairs (22 AWG)</text>
   <text x="520" y="1158" class="small">the box tail and the ring lead's end; spares; on hand are 3-pin</text>
   <text x="20" y="1180" class="note">8 · 1N5817 Schottky diode (DO-41)</text>
   <text x="520" y="1180" class="small">D1: the cells feed the s3mini; USB never reaches the cells</text>
-  <text x="20" y="1202" class="note">9 · Resettable fuse (PTC), 0.5 A hold, radial</text>
-  <text x="520" y="1202" class="small">F1: opens at ~1 A if the ring lead is pinched or shorted</text>
-  <text x="20" y="1226" class="small">Maybe: 74AHCT125 (in the cart; if the data flickers on a full cell) · a panel-mount momentary button (with the box) · AM312 PIR · ≤220 µF · a new name-brand pair of cells</text>
-  <text x="20" y="1244" class="small">On hand: cells, 18650 chargers · 5×7 cm protoboards · tactile buttons (the bench button) · female header strips (the s3mini's socket) ·</text>
-  <text x="20" y="1259" class="small">silicone wire · heat-shrink · crimper for JST SM pins · multimeter · felt · A1 mini and PLA</text>
+  <text x="20" y="1202" class="note">9 · Resettable fuse (PTC): Bourns MF-R050, radial</text>
+  <text x="520" y="1202" class="small">F1: trips on a shorted ring lead; ~5 mm of air to the walls</text>
+  <text x="20" y="1224" class="note">10 · 3 A very-fast axial fuse ×2 + spares (Littelfuse 0263003)</text>
+  <text x="520" y="1224" class="small">F2, F3: one per cell's red lead; a backwards cell blows them</text>
+  <text x="20" y="1250" class="small">Maybe: 2 × SN74LV1T34 (if the data flickers on a full cell; not the 74AHCT125, rated 4.5–5.5 V) · 4.7 µF for the ring's C1 · LM66100</text>
+  <text x="20" y="1266" class="small">· a panel-mount momentary button (with the box) · AM312 PIR · 100–220 µF · a new name-brand pair of cells</text>
+  <text x="20" y="1286" class="small">On hand: cells, 18650 chargers · 5×7 cm protoboards · tactile buttons (the bench button) · female header strips (the s3mini's socket) ·</text>
+  <text x="20" y="1301" class="small">silicone wire · heat-shrink · crimper for JST SM pins · multimeter · felt · A1 mini and PLA</text>
 
   <!-- notes -->
-  <text x="20" y="1286" class="note">• USB is safe with the switch on or off: D1 stops its 5 V from reaching the cells. Updates go over WiFi.</text>
-  <text x="20" y="1304" class="small">• Button on GPIO 9 *: the S3's pull-up holds it high, a press reads low; GPIO 9 can wake the S3 from deep sleep.</text>
-  <text x="20" y="1340" class="small">• Two cells in parallel: a matched pair, out, charged and in together, both the same way round (one backwards shorts the other).</text>
-  <text x="20" y="1322" class="small">• * GPIO 1, 2 and 9: safe pins, RTC-capable (GPIO 1 is ADC1). The box tail is the hidden-contact half: its pin 1 is live. Ring off: DI, CI held low.</text>
+  <text x="20" y="1328" class="note">• USB is safe with the switch on or off: D1 stops its 5 V from reaching the cells. Updates go over WiFi.</text>
+  <text x="20" y="1346" class="small">• Button on GPIO 9 *: the S3's pull-up holds it high, a press reads low; GPIO 9 can wake the S3 from deep sleep.</text>
+  <text x="20" y="1382" class="small">• Two cells in parallel: a matched pair, out, charged and in together, both the same way round (one backwards: F2, F3 blow).</text>
+  <text x="20" y="1364" class="small">• * GPIO 1, 2 and 9: safe pins, RTC-capable (GPIO 1 is ADC1). The box tail is the hidden-contact half: its pin 1 is live. Ring off: DI, CI held low.</text>
+  <text x="20" y="1400" class="note">• Plug and unplug the ring only with the switch OFF. Pin 1 is an output: never LEDs that have their own supply.</text>
+  <text x="20" y="1418" class="small">• Meter check before the first switch-on (README checklist, step 11). Review: docs/ideas/p006-phase2-review.md.</text>
 </svg>

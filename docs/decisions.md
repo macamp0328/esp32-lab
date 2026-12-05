@@ -4,7 +4,7 @@ Newest first. Five lines each: date and title, what, instead of, why, revisit wh
 Read before changing anything an entry covers. A version bump is a new entry plus a green CI.
 
 ## 2026-12-02 · The lab's 4-wire LED lead: JST SM 4-pin, 1 + · 2 clock · 3 data · 4 ground
-- What: leads for clocked LEDs end in a JST SM 4-pin connector, pin 1 + (red), 2 clock (yellow), 3 data (green), 4 ground (black); the source (a box, a controller) has the half with hidden contacts, the LEDs the half with pins, and every half carries a tag. p006's box is the first source: its + is the raw cells (3.0–4.2 V) behind a 0.5 A resettable fuse
+- What: leads for clocked LEDs end in a JST SM 4-pin connector, pin 1 + (red), 2 clock (yellow), 3 data (green), 4 ground (black); the source (a box, a controller) has the half with hidden contacts, the LEDs the half with pins, and every half carries a tag. p006's box is the first source: its + is the raw cells (3.0–4.2 V) behind a 0.5 A resettable fuse, and 100 Ω in series on clock and data. Pin 1 is a supply output: never plug in LEDs that have their own supply (they would feed the source back). Plug and unplug only with the source switched off (2026-12-03 review)
 - Instead of: a Dupont plug, each project's own order, or a bought strip's 4-pin order (it differs by seller)
 - Why: p006's box is meant to be reused with new firmware and other LEDs (Miles, 2026-12-02). Latching, polarized, ~3 A. A fixed order keeps a strip wired another way from putting + on a 3.3 V GPIO; the 3-pin JST SM on hand stays the WS2812 lead and cannot mate with it by mistake
 - Revisit when: a lead needs more than ~3 A, or 5 V LEDs need a level shifter on the source side

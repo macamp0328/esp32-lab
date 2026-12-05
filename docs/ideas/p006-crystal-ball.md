@@ -404,6 +404,17 @@ Settled the same day (Miles, 2026-12-02):
    a person touches.
 7. Unattended: a hazard table in the project README, "Left alone on a shelf".
 
+### Datasheet review (2026-12-03)
+A fresh session checked every part and net against datasheets:
+[p006-phase2-review.md](p006-phase2-review.md). Topology right (Q1, Q3, D1 the right way round,
+no path from USB or the data pins into the cells; GPIO 1, 2, 9 good); 2 must fix, 11 should fix.
+It corrects this grill in four places: #4's resistors become part of the plan (R6, R7); #8's
+"backstop" is not enough, since a good-brand cell may not trip at a backwards pair's ~20–40 A, so
+F2 and F3 fuse each cell; settled item 2's "inside its range" holds only with WiFi off, so no WiFi
+at or below the warn; and the 74AHCT125 fallback (row 3 of the 2026-11 grill) is rated 4.5–5.5 V,
+outside the cells' range, so p006's fallback is the SN74LV1T34. All folded into the project README
+(Miles, 2026-12-05).
+
 ## On hand that helps (inventory/stock.yaml on main, 2026-11-06)
 - `ring-apa102-20-01`: the ring. Bare pads, so 4 wires to solder (G, 5V, DI, CI).
 - `printer-a1mini-01` (Bambu A1 mini, 180 mm cube): a ring stand at the right height inside
