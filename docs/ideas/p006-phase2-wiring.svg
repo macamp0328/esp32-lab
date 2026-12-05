@@ -330,7 +330,7 @@
   <text x="20" y="1202" class="note">9 · Resettable fuse (PTC): Bourns MF-R050, radial</text>
   <text x="520" y="1202" class="small">F1: trips on a shorted ring lead; ~5 mm of air to the walls</text>
   <text x="20" y="1224" class="note">10 · 3 A very-fast axial fuse ×2 + spares (Littelfuse 0263003)</text>
-  <text x="520" y="1224" class="small">F2, F3: one per cell's red lead; a backwards cell blows them</text>
+  <text x="520" y="1224" class="small">F2, F3: one per cell's red lead; a backwards cell blows one</text>
   <text x="20" y="1250" class="small">Maybe: 2 × SN74LV1T34 (if the data flickers on a full cell; not the 74AHCT125, rated 4.5–5.5 V) · 4.7 µF for the ring's C1 · LM66100</text>
   <text x="20" y="1266" class="small">· a panel-mount momentary button (with the box) · AM312 PIR · 100–220 µF · a new name-brand pair of cells</text>
   <text x="20" y="1286" class="small">On hand: cells, 18650 chargers · 5×7 cm protoboards · tactile buttons (the bench button) · female header strips (the s3mini's socket) ·</text>
@@ -339,7 +339,7 @@
   <!-- notes -->
   <text x="20" y="1328" class="note">• USB is safe with the switch on or off: D1 stops its 5 V from reaching the cells. Updates go over WiFi.</text>
   <text x="20" y="1346" class="small">• Button on GPIO 9 *: the S3's pull-up holds it high, a press reads low; GPIO 9 can wake the S3 from deep sleep.</text>
-  <text x="20" y="1382" class="small">• Two cells in parallel: a matched pair, out, charged and in together, both the same way round (one backwards: F2, F3 blow).</text>
+  <text x="20" y="1382" class="small">• Two cells in parallel: a matched pair, out, charged and in together, both the same way round (one backwards: F2 or F3 blows).</text>
   <text x="20" y="1364" class="small">• * GPIO 1, 2 and 9: safe pins, RTC-capable (GPIO 1 is ADC1). The box tail is the hidden-contact half: its pin 1 is live. Ring off: DI, CI held low.</text>
   <text x="20" y="1400" class="note">• Plug and unplug the ring only with the switch OFF. Pin 1 is an output: never LEDs that have their own supply.</text>
   <text x="20" y="1418" class="small">• Meter check before the first switch-on (README checklist, step 11). Review: docs/ideas/p006-phase2-review.md.</text>

@@ -166,8 +166,9 @@ WiFi burst dips it to ~3.0 V (2.85 V worst), under its 3.0 V minimum, so no WiFi
    meter before the second goes in. A full cell next to an empty one pushes 3–6 A into it the
    moment both are in, switch or not.
 3. Both the same way round. One backwards puts the two cells in series across the holders' leads,
-   ~20–40 A; Q3 cannot stop that. F2 and F3 blow in about a millisecond (a good-brand cell's own
-   protection may not trip until tens of amps).
+   ~20–40 A; Q3 cannot stop that, and a good-brand cell's own protection may not trip until tens
+   of amps. F2 and F3 sit in that one loop, so the first to open ends it: usually only one blows.
+   Replace it, then measure both cells before they go back in.
 4. A check each time they come out: measure each cell, and again after a day apart. A cell that
    ends more than ~0.05 V below its partner is out, and the pair is split: in a pair, a cell with
    a slow internal leak is fed by its partner, and nothing in the circuit stops that.
@@ -178,7 +179,7 @@ WiFi burst dips it to ~3.0 V (2.85 V worst), under its 3.0 V minimum, so no WiFi
 | Overcharge | nothing charges in the box: the cells charge out of it, in the 18650 charger. USB cannot reach them (D1). Backstop: each cell's own overcharge cut (~4.25–4.3 V) |
 | Over-discharge | firmware warn at ~3.65 V, cut at ~3.5 V with the ring cutoff off and the S3 asleep (below). Backstop: each cell's own cut at ~2.3–2.5 V. After the cut the orb stays dark: dark for more than a week means switch off and charge; a cell under 2.0 V after a long stay is recycled, not charged |
 | A pinched or shorted lead | the lead lies in the coaster's channel, not under the concrete; it carries power only while glowing (ring cutoff). A hard short (~4–6 A, held down by F1's own resistance) trips F1 in under ~4 s; between 0.5 and 1 A it may never trip. The cells' protection will **not** trip on a lead short (2–3 A per cell): F1 is the only stop, and it runs hot until the cutoff turns off, so it stands clear of the walls |
-| A cell in backwards | both backwards: Q3 stays off and D1 keeps the s3mini safe. One of the pair backwards: the two cells short into each other (~20–40 A) and F2, F3 blow, whatever the cells' brand. Both holders marked the same way round |
+| A cell in backwards | both backwards: Q3 stays off and D1 keeps the s3mini safe. One of the pair backwards: the two cells short into each other (~20–40 A) and F2 or F3 blows (one is enough), whatever the cells' brand. Both holders marked the same way round |
 | Heat | nothing in the box runs warm: ~0.1 A per cell while glowing, about 1/30 of a cell's rating, and the s3mini's regulator no longer carries the ring. Faults aside: a tripped F1 (above) |
 | A tired or damaged cell | no circuit fixes this one: a matched pair that passes the self-discharge check, or a new name-brand pair. In a pair a leaking cell is fed by its partner: the check each time they come out finds it (parallel rule 4) |
 | Charging | the riskiest hour, and outside the box: charge while someone is home, on a hard surface, in the 18650 charger |
@@ -229,11 +230,10 @@ Three layers, the first doing the work:
 | 2. Automatic ring cutoff | with layer 1 | without it the dark ring keeps drawing (~14 mA by the datasheet at 5 V), and layer 1 only saves the S3 | — |
 | 3. The cells' own protection | ~2.3–2.5 V (the wrap or datasheet gives it) | cuts the cell off entirely; a backstop, not the plan | µA |
 
-3.5 V is also where the s3mini's regulator starts to sag in WiFi bursts, so the cut costs little
-charge. Below 3.5 V the pair has ~350 mAh left: at ~1 mA after the cut, roughly two weeks before
-layer 3 trips (estimate). Dark for more than a week: switch off and charge. Most chargers wake a
-tripped protected cell; one under 2.0 V after a long stay is recycled, not charged. Switched off,
-nothing draws: switch off when the orb is put away.
+The cut costs little: below 3.5 V the pair has only ~350 mAh left. At ~1 mA after the cut, that
+is roughly two weeks before layer 3 trips (estimate). Dark for more than a week: switch off and
+charge. Most chargers wake a tripped protected cell; one under 2.0 V after a long stay is
+recycled, not charged. Switched off, nothing draws: switch off when the orb is put away.
 
 **Build, bench first** (unhoused until the circuit and parts are proven)
 1. Phase 1b, once the parts come: the cells, holders, F2, F3, switch, Q3 and F1 on the breadboard

@@ -52,7 +52,7 @@ Collecting facts for now; the goal comes later.
 | Build order | unhoused on the bench until the circuit and parts are proven; the box after | Miles 2026-12-02 |
 | Battery, inside | 2000 mAh pouch or one 18650 fits; the 4400 mAh pack leaves no room under the hook | derived 2026-11-09 |
 | Final board | s3mini (on hand), in the printed box, cell on its 5V pin through Q3, a reverse guard (no TP4056 since 2026-11-23); Feather ESP32-S3 is the alternative | Miles 2026-11-09 |
-| Ring supply | straight off the 18650 (3.0–4.2 V); no level shifter, no boost. **Below the datasheet's 5.0 V typical / 5.5 V max** (it prints no minimum), so dim or off-color is possible: the prototype decides | follows 2026-11-09; datasheet read 2026-11-22 |
+| Ring supply | straight off the 18650 (3.0–4.2 V); no level shifter, no boost. **Below the datasheet's 4.5–5.5 V** (SparkFun's ring schematic says 3.0–5.5 V; corrected 2026-12-05), so dim or off-color is possible: the prototype decides | follows 2026-11-09; datasheet read 2026-11-22 |
 | Presence sensor | PIR, or ecobee occupancy via Home Assistant (candidates) | not decided |
 | ecobee sensor in the living room? | ? (a SmartSensor, or the thermostat itself) | Miles |
 | Home Assistant running? | ? (needed for the ecobee route) | Miles |
