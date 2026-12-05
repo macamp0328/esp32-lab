@@ -18,10 +18,10 @@ in the cart against the "Check" column.
 | 3 | 2N7000 N-FET, TO-92 (Q2) | in cart since 11-24 | whiteeeen 10 pcs, [B09G4B6V5N](https://www.amazon.com/dp/B09G4B6V5N) | $5.99 | — |
 | 4 | Resistors, 1/4 W metal film, 1%: **100k** (R1, R3, R4, R5) and **100 Ω** (R6, R7) | in cart since 11-24 | ELEGOO 525 pcs, 17 values, [B072BL2VX1](https://www.amazon.com/dp/B072BL2VX1) | $9.99 | both values in one kit (the spec: "a small 1% assortment covers both"); the lid lists 100 Ω and 100K |
 | 5 | 100 nF ceramic (across R5) | in cart since 11-24 | 100 pcs 104 monolithic, [B0G49C758F](https://www.amazon.com/dp/B0G49C758F) | $5.98 | — |
-| 6 | Power switch: mini toggle ON-OFF, panel mount, ~6 mm thread, ≥2 A | **add** | TWTADE 10 pcs MTS-101 SPST + caps, [B07RS9ZSNX](https://www.amazon.com/dp/B07RS9ZSNX) | unseen | MTS-101 (2 pins, ON-OFF), 6 A at 125 VAC, 6 mm hole. Not a PCB slide switch |
+| 6 | Power switch: mini toggle ON-OFF, panel mount, ~6 mm thread, ≥2 A | **add** | Twidec 8 pcs MTS-101-X SPST, 20 cm wires already soldered on, [B07SVWYKG1](https://www.amazon.com/dp/B07SVWYKG1) | unseen | MTS-101 (2 pins, ON-OFF), 5 A at 125 VAC, 6 mm hole. Not a PCB slide switch. The first pick, TWTADE [B07RS9ZSNX](https://www.amazon.com/dp/B07RS9ZSNX), was unavailable on 2026-12-05. Next if this one is too: Taiss 10 pcs [B09KPFJWTW](https://www.amazon.com/dp/B09KPFJWTW), or a 4-pack [B0CGW2B2WJ](https://www.amazon.com/dp/B0CGW2B2WJ) |
 | 7 | JST SM 4-pin pigtail pairs, **22 AWG** | **add** | BTF-LIGHTING 10 pairs, 4-pin JST SM, 22 AWG, ~15 cm, [B0D6R1QD2Z](https://www.amazon.com/dp/B0D6R1QD2Z) | unseen | **4 wires** (not the "4PIN with 3 wires" CCT version), 22 AWG, male + female |
 | 8 | 1N5817 Schottky, DO-41 (D1) | **add** | BOJACK 125 pcs, [B07Q5H1SLY](https://www.amazon.com/dp/B07Q5H1SLY) | ~$12 (amazon.ca) | 1 A, 20 V; ships from Amazon |
-| 9 | Resettable fuse **Bourns MF-R050**, radial (F1) | **add** | MF-R050 bulk, 50 pcs, [B07V21194L](https://www.amazon.com/dp/B07V21194L) | unseen | says Bourns MF-R050: 0.5 A hold, 1 A trip, 0.41 Ω. The single-piece listing (B005T5BO74) shows no offers |
+| 9 | Resettable fuse **Bourns MF-R050**, radial (F1) | **add** | Aexit 10 pcs, 60 V 0.5 A radial PPTC, [B07969FY8X](https://www.amazon.com/dp/B07969FY8X) | unseen | same spec, not the Bourns part: 0.5 A hold, 60 V, radial leads. Meter one cold on arrival: 0.41–0.77 Ω matches the MF-R050; a bit higher still works, with a little more drop. The Bourns 50-pack ([B07V21194L](https://www.amazon.com/dp/B07V21194L)) is ~$60, and the single piece (B005T5BO74) has no offers. Next: 10 pcs JK60-050 [B0D737ZR6D](https://www.amazon.com/dp/B0D737ZR6D); the genuine Bourns MF-R050 is ~$0.50 each at DigiKey or Mouser, plus shipping |
 | 10 | 3 A very-fast axial fuse, wire leads, ×2 + spares (F2, F3) | **add** | Littelfuse PICO II 263, 3 A, 5 pcs, [B00EN2FVZA](https://www.amazon.com/dp/B00EN2FVZA) | unseen | 3 A, very fast, axial. If it shows no offer: 10 pcs Littelfuse Pico 3 A, [B0130DKSOQ](https://www.amazon.com/dp/B0130DKSOQ) |
 
 What each part does in p006 (names as in the README's wiring checklist):
@@ -50,17 +50,15 @@ Already in the cart from 11-24 and **not in the spec**:
 Known so far: $37.94 for items 2–5 (prices from 11-24), plus the five new lines.
 
 **Add the five new parts in one click** (Amazon asks to confirm, then adds them to the cart):
-<https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B07RS9ZSNX&Quantity.1=1&ASIN.2=B0D6R1QD2Z&Quantity.2=1&ASIN.3=B07Q5H1SLY&Quantity.3=1&ASIN.4=B07V21194L&Quantity.4=1&ASIN.5=B00EN2FVZA&Quantity.5=1>
+<https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B07SVWYKG1&Quantity.1=1&ASIN.2=B0D6R1QD2Z&Quantity.2=1&ASIN.3=B07Q5H1SLY&Quantity.3=1&ASIN.4=B07969FY8X&Quantity.4=1&ASIN.5=B00EN2FVZA&Quantity.5=1>
 
 If the 11-24 items are gone from the cart, this one adds all ten lines (items 2–10):
-<https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B09WN8WP8M&Quantity.1=1&ASIN.2=B0F593FC3F&Quantity.2=1&ASIN.3=B09G4B6V5N&Quantity.3=1&ASIN.4=B072BL2VX1&Quantity.4=1&ASIN.5=B0G49C758F&Quantity.5=1&ASIN.6=B07RS9ZSNX&Quantity.6=1&ASIN.7=B0D6R1QD2Z&Quantity.7=1&ASIN.8=B07Q5H1SLY&Quantity.8=1&ASIN.9=B07V21194L&Quantity.9=1&ASIN.10=B00EN2FVZA&Quantity.10=1>
+<https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B09WN8WP8M&Quantity.1=1&ASIN.2=B0F593FC3F&Quantity.2=1&ASIN.3=B09G4B6V5N&Quantity.3=1&ASIN.4=B072BL2VX1&Quantity.4=1&ASIN.5=B0G49C758F&Quantity.5=1&ASIN.6=B07SVWYKG1&Quantity.6=1&ASIN.7=B0D6R1QD2Z&Quantity.7=1&ASIN.8=B07Q5H1SLY&Quantity.8=1&ASIN.9=B07969FY8X&Quantity.9=1&ASIN.10=B00EN2FVZA&Quantity.10=1>
 
-Fallbacks seen in search, unchecked: toggles SINORS 6 pcs UL listed
-([B0GBKX47F7](https://www.amazon.com/dp/B0GBKX47F7)); JST ALAMSCN 20 pairs 22 AWG
-([B09BHTY9PL](https://www.amazon.com/dp/B09BHTY9PL)), smseace 25 pairs 22 AWG
+More fallbacks seen in search, unchecked (the toggle's and F1's are in the table): JST ALAMSCN
+20 pairs 22 AWG ([B09BHTY9PL](https://www.amazon.com/dp/B09BHTY9PL)), smseace 25 pairs 22 AWG
 ([B088NP3K6N](https://www.amazon.com/dp/B088NP3K6N)); 1N5817 HUABAN 20 pcs
-([B08MDYNDGW](https://www.amazon.com/dp/B08MDYNDGW)); MF-R050-AP 50 pcs
-([B0FLG2XJVG](https://www.amazon.com/dp/B0FLG2XJVG)). If the fuses are missing or pricey on
+([B08MDYNDGW](https://www.amazon.com/dp/B08MDYNDGW)). If the fuses are missing or pricey on
 Amazon, both are stock parts at DigiKey and Mouser (MF-R050; Littelfuse 0263003.MXL).
 
 ## First pass (2026-11-24)
