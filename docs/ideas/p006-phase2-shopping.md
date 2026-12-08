@@ -2,6 +2,9 @@
 
 ## Cart, 2026-12-05 (spec revised 2026-12-02 and 2026-12-05)
 
+**Ordered 2026-12-05 by Miles:** 11 items, arriving in four drops between Dec 6 and Dec 12 (the
+order confirmation doesn't say which part comes when).
+
 Source list: `projects/p006-crystal-ball/README.md`, "Phase 2 plan", table "Buy now" (10 parts),
 with the fixes from `docs/ideas/p006-phase2-review.md` folded in. Bought before this cart: the
 holders. None of the parts below was on hand (`inventory/stock.yaml` had no toggle switch, JST SM

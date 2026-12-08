@@ -205,9 +205,9 @@ without the power bank's charging circuit.
 | 9 | **Resettable fuse (PTC): Bourns MF-R050**, radial | F1: trips on a pinched or shorted ring lead; guards the box when it drives other LEDs | MF-R050 or the same spec (0.5 A hold, 1 A trip, 0.41–0.77 Ω): a named part, so its resistance and heat are known |
 | 10 | **3 A very-fast fuse, axial, wire leads, ×2 + spares** (e.g. Littelfuse 0263003, "pico") | F2, F3: one in each holder's red lead, before they join | 3 A, very fast, wire leads; a blown one means a fault to find, not a fuse to swap blindly |
 
-Items 1–5 and a 74AHCT125 pack sat in the Amazon cart on 2026-11-24, not ordered (shopping notes:
-`docs/ideas/p006-phase2-shopping.md` on branch `claude/p006-shopping-f4c716`); 6–10 are new, and 4
-now has a second value.
+**Ordered 2026-12-05** (Amazon, 11 items with 2 breadboards; arriving in four drops, Dec 6–12;
+the holders came earlier). Picks, listings and what to check on arrival:
+[p006-phase2-shopping.md](../../docs/ideas/p006-phase2-shopping.md).
 
 **Maybe:** a level shifter, only if the data flickers on a full cell: **2 × SN74LV1T34** (SOT-23-5,
 1.6–5.5 V) on 5- or 6-pin SOT-23 adapters, one each for clock and data. The 74AHCT125 in the cart
