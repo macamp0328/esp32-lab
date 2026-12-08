@@ -2,8 +2,12 @@
 
 ## Cart, 2026-12-05 (spec revised 2026-12-02 and 2026-12-05)
 
-**Ordered 2026-12-05 by Miles:** 11 items, arriving in four drops between Dec 6 and Dec 12 (the
-order confirmation doesn't say which part comes when).
+**Ordered 2026-12-05 by Miles, arrivals as of 2026-12-08** (from the order page Miles pasted and
+Amazon's mails): all ten lines as reviewed, plus an **ELEGOO 3-pack of 830-point breadboards** in
+place of the two BusBoard BB830s. Delivered 2026-12-06: pico fuses, capacitor kit, resistor kit, JST
+SM pigtails, SOT-23 adapters, toggles, resettable-fuse kit. Delivered 2026-12-08: FET kit, 1N5817.
+Still coming: the 2N7000 (delayed, due 2026-12-09) and the breadboards (due 2026-12-12). Each is in
+`inventory/stock.yaml`; the two still coming are listed with qty 0 until they arrive.
 
 Source list: `projects/p006-crystal-ball/README.md`, "Phase 2 plan", table "Buy now" (10 parts),
 with the fixes from `docs/ideas/p006-phase2-review.md` folded in. Bought before this cart: the

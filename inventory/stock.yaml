@@ -201,6 +201,18 @@ power:
     notes: >-
       on hand per Miles 2026-11-06, well used and in unknown shape: measure its 5 V under load
       before trusting it; bought to run 5 V LEDs from a 12 V battery
+  - id: holder-18650-01..10
+    model: HiLetgo 18650 battery holder, 1 cell, with leads
+    specs: >-
+      1 slot, red and black wire leads, springs at both ends; a buyer's review fits a 69.2 mm
+      protected cell
+    qty: 10
+    source: Amazon B00LSG5BKO
+    projects: [p006-crystal-ball]
+    notes: >-
+      bought before the 2026-12-05 order and on hand per the p006 README (2026-12-08), arrival
+      date not recorded, not counted; p006 uses two, one per cell, wired in parallel; measure one
+      for the box CAD
 parts:
   - id: cap-1000uf-01..10
     model: uxcell 1000 uF 10 V radial electrolytic capacitor
@@ -366,6 +378,117 @@ parts:
     source: Amazon B0D7ZYCVTY
     date: 2026-11-07
     notes: from Amazon order history (ordered 2026-11-06); for printer-a1mini-01
+  - id: mosfet-sot23-kit-01
+    model: VANXY SOT-23 MOSFET assortment, 8 types x 20
+    specs: >-
+      160 pcs; P-channel AO3401 (marked A19T), AO3407, AO3413, AO3415; N-channel AO3400
+      (marked A09T), AO3402, AO3404, AO3406
+    qty: 1
+    source: Amazon (sold by Vanxy, ASIN not recorded)
+    date: 2026-12-08
+    projects: [p006-crystal-ball]
+    notes: >-
+      ordered 2026-12-05, delivered 2026-12-08 per Amazon mail, not counted; the types look
+      alike except for the code: read it with a loupe and keep each type in its compartment.
+      p006 takes two AO3401 (Q1, Q3); an AO3400 in Q3's place means no reverse guard
+  - id: adapter-sot23-sip3-01..50
+    model: SOT23-3 to SIP3 adapter PCB, double-sided
+    specs: 3 pins, 2.54 mm pitch
+    qty: 50
+    source: Amazon, likely B0F593FC3F (seller DIY-Module)
+    date: 2026-12-06
+    projects: [p006-crystal-ball]
+    notes: >-
+      ordered 2026-12-05, delivered 2026-12-06 per Amazon mail, not counted; puts a SOT-23 FET
+      from mosfet-sot23-kit-01 on breadboard legs; no headers included (use the 40-pin strips in
+      dupont-kit-01); write the FET's code on the adapter
+  - id: mosfet-2n7000-01..10
+    model: whiteeeen 2N7000 N-channel MOSFET, TO-92
+    specs: 60 V, 200 mA
+    qty: 0
+    source: Amazon B09G4B6V5N
+    projects: [p006-crystal-ball]
+    notes: >-
+      ordered 2026-12-05, delayed, due 2026-12-09: set qty to 10 when it arrives; p006's Q2
+      (GPIO 2 switches Q1); an AO3400 from mosfet-sot23-kit-01 is the swap
+  - id: diode-1n5817-01..125
+    model: BOJACK 1N5817 Schottky diode, DO-41 axial
+    specs: 1 A, 20 V
+    qty: 125
+    source: Amazon B07Q5H1SLY
+    date: 2026-12-08
+    projects: [p006-crystal-ball]
+    notes: ordered 2026-12-05, delivered 2026-12-08 per Amazon mail, not counted; p006's D1
+  - id: resistor-kit-01
+    model: ELEGOO 1/4 W metal film resistor kit, 525 pcs, 1%
+    specs: 17 values from 0 ohm to 1 Mohm, extra 100 ohm, 220 ohm, 1k and 10k
+    qty: 1
+    source: Amazon B072BL2VX1
+    date: 2026-12-06
+    projects: [p006-crystal-ball]
+    notes: >-
+      ordered 2026-12-05, delivered 2026-12-06 per Amazon mail, not counted; p006 takes four
+      100k (R1, R3, R4, R5) and two 100 ohm (R6, R7)
+  - id: cap-ceramic-kit-01
+    model: BOJACK ceramic capacitor assortment, 600 pcs
+    specs: 15 values from 10 pF to 100 nF, about 40 each
+    qty: 1
+    source: Amazon B07P8N8BW9
+    date: 2026-12-06
+    projects: [p006-crystal-ball]
+    notes: >-
+      ordered 2026-12-05, delivered 2026-12-06 per Amazon mail, not counted; no uF values; p006
+      takes one 100 nF (across R5)
+  - id: jst-sm-4pin-01..10
+    model: BTF-LIGHTING 4-pin JST SM pigtail pairs, 17 cm, 22 AWG
+    specs: male + female pairs, the RGB version
+    qty: 10
+    source: Amazon B0D6R1QD2Z
+    date: 2026-12-06
+    projects: [p006-crystal-ball]
+    notes: >-
+      ordered 2026-12-05, delivered 2026-12-06 per Amazon mail, not counted; the lab's 4-wire
+      lead (decisions 2026-12-02: pin 1 +, 2 clock, 3 data, 4 ground); wires listed as black,
+      blue, red, green with no pin map: meter each wire to its pin before soldering
+  - id: switch-toggle-mini-01..08
+    model: Twidec MTS-101-X mini toggle switch, SPST ON-OFF, wires pre-soldered
+    specs: 2 pins, 5 A at 125 VAC (3 A at 250 VAC), 6 mm panel hole, about 20 cm leads
+    qty: 8
+    source: Amazon B07SVWYKG1
+    date: 2026-12-06
+    projects: [p006-crystal-ball]
+    notes: >-
+      ordered 2026-12-05, delivered 2026-12-06 per Amazon mail, not counted; p006's power
+      switch; measure the body and bushing for the box CAD
+  - id: fuse-pptc-kit-01
+    model: 16 V radial resettable fuse (PPTC) assortment, 55 pcs
+    specs: 11 values x 5 (0.5 A, then 1 A to 10 A in 1 A steps), 16 V, through-hole leads
+    qty: 1
+    source: Amazon (sold by Shenzhen Eric Electronics, ASIN not recorded)
+    date: 2026-12-06
+    projects: [p006-crystal-ball]
+    notes: >-
+      ordered 2026-12-05, delivered 2026-12-06 per Amazon mail, not counted; no datasheet, so
+      meter a 0.5 A cold before it becomes p006's F1: 0.41-0.77 ohm matches the Bourns MF-R050;
+      the 1-10 A values suit 5 V strip feeds
+  - id: fuse-pico-3a-01..50
+    model: Heyiarbeit pico fuse, 3 A 125 V fast blow, green
+    specs: axial wire leads, Littelfuse 251 style body
+    qty: 50
+    source: Amazon (sold by Heyiarbeit US, ASIN not recorded)
+    date: 2026-12-06
+    projects: [p006-crystal-ball]
+    notes: >-
+      ordered 2026-12-05, delivered 2026-12-06 per Amazon mail, not counted; unbranded, no
+      datasheet: meter one cold (near 0 ohm); p006's F2 and F3, one in each holder's red lead
+  - id: breadboard-830-01..03
+    model: ELEGOO 830-point solderless breadboard
+    specs: 4 power rails, side clips, adhesive back
+    qty: 0
+    source: Amazon (ELEGOO 3-pack, ASIN not recorded)
+    notes: >-
+      ordered 2026-12-05 in place of the two BusBoard BB830s, due 2026-12-12: set qty to 3 when
+      it arrives
 tools:
   - id: soldering-station-01
     model: Aoyue 469 variable power soldering station, 60 W
