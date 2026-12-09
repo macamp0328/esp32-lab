@@ -1,6 +1,6 @@
 # p006-crystal-ball
 
-**Status:** prototype, demo rotation on (rung 4 on s3mini 720c with the ring wired: WiFi, clock, fps 76; 2 h soak 2026-11-23: fps 76–77, heap flat, WiFi never dropped; OTA update ok, app0 → app1)  ·  **Last HIL check:** 2026-11-26 s3mini 720c: cap 200 mA under the orb, brighter but "not bright"; nothing warm on the ring or the s3mini (ok)
+**Status:** prototype, evening glow on (`DEMO_MODE 0` since 2026-12-09, for the phase 1b measurements; rung 4: WiFi, clock synced, fps 76, no err) · earlier, demo rotation (rung 4 on s3mini 720c with the ring wired: WiFi, clock, fps 76; 2 h soak 2026-11-23: fps 76–77, heap flat, WiFi never dropped; OTA update ok, app0 → app1)  ·  **Last HIL check:** 2026-11-26 s3mini 720c: cap 200 mA under the orb, brighter but "not bright"; nothing warm on the ring or the s3mini (ok)
 
 A hand-blown glass orb on a planter pot, lit from below by a small LED ring. It glows warm from
 18:00 to 22:00, every day. Phase 1 runs on a breadboard from laptop USB; the battery build is
@@ -39,7 +39,7 @@ and the APA102-2020 takes ~10, so the real draw is ~2/3 of `ma_est`.
 
 After the first USB flash it updates over WiFi: `just flash p006 --ota`.
 
-## Demo rotation (`DEMO_MODE 1`, on for now)
+## Demo rotation (`DEMO_MODE 1`; off since 2026-12-09)
 Nine patterns take 30 s turns all day, crossfading over 3 s, ignoring the schedule; each turn logs
 `pattern` (i, name, gain). `DEMO_MODE 0` goes back to the evening glow. Measured 2026-11-22, one loop
 (FastLED's estimate at the 150 mA cap; since 2026-11-26 the gains are ×4/3 for the 200 mA cap, so
@@ -235,7 +235,8 @@ is roughly two weeks before layer 3 trips (estimate). Dark for more than a week:
 charge. Most chargers wake a tripped protected cell; one under 2.0 V after a long stay is
 recycled, not charged. Switched off, nothing draws: switch off when the orb is put away.
 
-**Build, bench first** (unhoused until the circuit and parts are proven)
+**Build, bench first** (unhoused until the circuit and parts are proven). Hole-by-hole checklists
+and drawings for steps 1 and 2: [bench/](bench/) (stage0-checks.md, stage1b.md, stage2.md).
 1. Phase 1b, once the parts come: the cells, holders, F2, F3, switch, Q3 and F1 on the breadboard
    feeding only the ring, the s3mini still on laptop USB, grounds joined. Answers brightness, color
    and data on a full cell, and the dark draw. Habit: switch the cells off before unplugging,

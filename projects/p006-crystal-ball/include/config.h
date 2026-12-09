@@ -41,6 +41,6 @@
 
 // Demo: 1 rotates every pattern below all day (the schedule and boot glow are ignored), to pick
 // one on the real ring; 0 is the evening glow by the clock.
-#define DEMO_MODE      1
+#define DEMO_MODE      0
 #define DEMO_PATTERN_S 30  // each pattern's turn
 #define DEMO_FADE_S    3   // crossfade into the next, at the end of a turn
