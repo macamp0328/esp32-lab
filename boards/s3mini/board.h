@@ -16,6 +16,11 @@
 #define BOARD_I2S_SD            8
 #define BOARD_I2S_CLK           6
 
+// Lab choices for a battery-powered build (p006 phase 2, Miles ok 2026-12-09); pinout.md rows.
+#define BOARD_CELL_SENSE_PIN 1  // ADC1_CH0: middle of a 100k/100k divider from the cells
+#define BOARD_LOAD_EN_PIN    2  // high = a load switch on (p006: 2N7000 gate, 100k to ground)
+#define BOARD_BUTTON_PIN     9  // button to ground, internal pull-up; RTC GPIO, can wake deep sleep
+
 #define BOARD_HAS_PDM_MIC 0
 #define BOARD_HAS_TFT     0
 #define BOARD_HAS_IMU     0

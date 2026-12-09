@@ -113,7 +113,7 @@ It is fitted from the start.
   the latch holds harder than the ring's pads: the coaster's channel grips the lead, and a tie
   inside the box hole holds the tail.
 
-**Wiring checklist** (bench first, then the protoboard; * = proposed pin, not in board.h yet)
+**Wiring checklist** (bench first, then the protoboard; GPIO 1, 2 and 9 named in board.h 2026-12-09)
 1. Both holders the same way round, + marked. Both **−** leads (black) → ground. In each **+**
    lead (red), close to its holder: **F2**, **F3**, a 3 A very-fast fuse with wire leads,
    soldered in like a resistor.
@@ -121,13 +121,13 @@ It is fitted from the start.
    (red) → **Q3** drain. Q3 gate → ground; Q3 source is the **+ bus**.
 3. + bus → **D1** (1N5817, its band toward the s3mini) → s3mini **5V** pin. s3mini **GND** →
    ground.
-4. Cell sense: + bus → R4 100k → **GPIO 1** * → R5 100k → ground; 100 nF across R5.
+4. Cell sense: + bus → R4 100k → **GPIO 1** (`BOARD_CELL_SENSE_PIN`) → R5 100k → ground; 100 nF across R5.
 5. Ring cutoff: + bus → Q1 source; R1 100k from + bus to Q1 gate; Q2 drain → Q1 gate, Q2 source →
-   ground, Q2 gate → **GPIO 2** *; R3 100k from Q2 gate to ground.
+   ground, Q2 gate → **GPIO 2** (`BOARD_LOAD_EN_PIN`); R3 100k from Q2 gate to ground.
 6. Q1 drain → **F1** (resettable fuse, Bourns MF-R050) → the tail's pin 1. F1 stands on the
    protoboard with ~5 mm of air to any printed wall: once tripped it runs hot (~0.75 W) until the
    ring cutoff turns off.
-7. Button: one leg (white) → **GPIO 9** *, the other (black) → ground. No resistor: the S3's own
+7. Button: one leg (white) → **GPIO 9** (`BOARD_BUTTON_PIN`), the other (black) → ground. No resistor: the S3's own
    pull-up holds it high, and a press reads low.
 8. Box tail (~6 cm, hidden-contact half): F1 → pin 1 red, **GPIO 5** → **R6** 100 Ω → pin 2
    yellow, **GPIO 4** → **R7** 100 Ω → pin 3 green, ground → pin 4 black. R6 and R7 sit at the
@@ -297,7 +297,9 @@ and drawings for steps 1 and 2: [bench/](bench/) (stage0-checks.md, stage1b.md, 
 8. ~~The 2026-12-03 review's fixes~~: F2, F3; R6, R7; the SN74LV1T34 as p006's fallback; the
    firmware rules below; plugging only with the switch off (Miles, 2026-12-05).
 
-**Firmware, no parts**
+**Firmware, no parts** (2026-12-09: 3 and 8 done, and 1's reading, no-cells check and cut, the
+cut held off by `CELL_GUARD 0` until calibrated; set `CELL_WIRED 1` for the phase 2 circuit.
+Still to do: 1's warn pulse, 2, 4, 5, 9)
 1. Cell readout **first at every boot**, before the boot glow and WiFi, with the ring off or at a
    fixed level so the reading doesn't jump with the glow. 16+ reads averaged; calibrated once
    against the meter near 3.6 V. Warn (red pulse) and cut, with a margin so it does not flap at the
@@ -316,7 +318,7 @@ and drawings for steps 1 and 2: [bench/](bench/) (stage0-checks.md, stage1b.md, 
    whole volts and models every channel at 5 V, so 3 or 4 would only dim it; brightness is
    `POWER_MAX_MA`'s job.
 7. Presence, once decided.
-8. The button on GPIO 9 *: internal pull-up, debounced, a `button` event (short and long press).
+8. The button on GPIO 9: internal pull-up, debounced, a `button` event (short and long press).
    GPIO 9 can wake the S3 from deep sleep (the RTC pull-up, RTC peripherals kept on), so a press
    can reach a sleeping orb. Its job later.
 9. Optional: if the bus sags hard in the first seconds after Q1 turns on (a short through F1 pulls
@@ -325,8 +327,8 @@ and drawings for steps 1 and 2: [bench/](bench/) (stage0-checks.md, stage1b.md, 
 **Admin (Miles's ok)**
 1. Add the cells and chargers to `inventory/stock.yaml`, and 720c's move from p005 to p006.
 2. A GPIO 5 row in `boards/s3mini/pinout.md` (the clock pin, verified with the ring).
-3. GPIO 1 (cell sense), GPIO 2 (ring on) and GPIO 9 (button) named in `boards/s3mini/board.h`,
-   before the firmware.
+3. Done 2026-12-09: GPIO 1 (cell sense), GPIO 2 (ring on) and GPIO 9 (button) named in
+   `boards/s3mini/board.h`, before the firmware.
 
 **Order of work:** parts arrive → phase 1b (cells to the ring only, board still on laptop USB) →
 the whole circuit on the breadboard → protoboard and a bench soak → LED holder, coaster and box

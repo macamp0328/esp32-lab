@@ -13,6 +13,9 @@
 | Strapping pins | 0 (BOOT button), 3, 45, 46: never for LED data or I2S | datasheet |
 | Flash/PSRAM pins | 26–32 internal: never usable | datasheet |
 | Safe pins | 1, 2, 4–13 (`BOARD_SAFE_PINS`) | datasheet |
+| Cell sense | GPIO1 (`BOARD_CELL_SENSE_PIN`), ADC1_CH0: a 100k/100k divider from the cells, 100 nF across the lower half | lab choice, p006, 2026-12-09 |
+| Load switch | GPIO2 (`BOARD_LOAD_EN_PIN`), high = on; 100k to ground holds it off through reset | lab choice, p006, 2026-12-09 |
+| Button | GPIO9 (`BOARD_BUTTON_PIN`) to ground, internal pull-up; an RTC GPIO, so it can wake deep sleep | lab choice, p006, 2026-12-09 |
 | Logic level | 3.3 V; 5 V WS2812 data needs a level shifter (74AHCT125) | datasheet |
 | Download mode | hold BOOT, tap RESET (or plug in with BOOT held) | datasheet |
 

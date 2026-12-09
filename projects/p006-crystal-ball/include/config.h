@@ -24,6 +24,26 @@
 #define POWER_MAX_MA    200  // 2026-11-26: 150 too dim, 200 brighter and cool, 300 warm (Miles)
 #define GLOW_BRIGHTNESS 96   // 0..255; 48 too dim (2026-11-22), 72 met the 150 mA cap, 96 meets 200
 
+// Phase 2 (README "Wiring", bench/stage2.md): the ring cutoff, cell sense and the button. The same
+// firmware runs on the phase 1b bench, where GPIO 1, 2 and 9 are not wired yet: keep CELL_WIRED 0.
+#define RING_EN_PIN        BOARD_LOAD_EN_PIN  // high: Q2 on, Q1 on, the ring powered
+#define RING_SETTLE_MS     20                 // power on, then data: the ring's 5V comes up first
+#define RING_HOLD_MS       2000  // dark this long: power off (black frames go out first)
+#define CELL_PIN           BOARD_CELL_SENSE_PIN
+#define CELL_DIVIDER       2.0f   // (R4 + R5) / R5, both 100k
+#define CELL_CAL           1.0f   // meter / reading near 3.6 V (stage 2, N5); 1 = uncalibrated
+#define CELL_NONE_V        2.5f   // the loaded bus below this: no cells (switch off, USB in)
+#define CELL_CUT_V         3.50f  // two readings in a row below: cut (README: Over-discharge)
+#define CELL_WARN_V        3.65f
+#define CELL_HYST_V        0.10f
+#define CELL_PERIOD_S      60  // a reading (and a `cell` event); every 5 s while no cells
+#define CELL_LOAD_MS       20  // ring on, dark, before a reading: 4 x the 100 nF time constant
+#define CELL_WIRED         0   // 1 with the phase 2 circuit: no cells keeps the ring off
+#define CELL_GUARD         0   // 1 once calibrated: a cut keeps the ring off (warn: logged only)
+#define BUTTON_PIN         BOARD_BUTTON_PIN
+#define BUTTON_DEBOUNCE_MS 30
+#define BUTTON_LONG_MS     1000
+
 #define AUDIO_MODE 0
 
 // Connectivity

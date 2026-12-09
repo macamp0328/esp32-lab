@@ -1,12 +1,21 @@
 #include <Arduino.h>
 #include <FastLED.h>
+#include <driver/gpio.h>
+#include <esp_rom_gpio.h>
+#include <hal/spi_types.h>
+#include <soc/gpio_sig_map.h>
+#include <soc/gpio_struct.h>
+#include <soc/spi_periph.h>
 
+#include "button.h"
+#include "cell.h"
 #include "config.h"
 #include "demo.h"
 #include "lab_checks.h"
 #include "lab_clocked.h"
 #include "lab_core.h"
 #include "lab_fx.h"
+#include "ring.h"
 #include "schedule.h"
 #include "wall_clock.h"
 
@@ -25,6 +34,99 @@ constexpr uint16_t kRing[] = {NUM_LEDS};
 const lab::Layout layout = lab::Layout::rings(kRing);
 constexpr uint32_t kFpsPeriodMs = 5000;
 constexpr uint32_t kBootFadeMs = 2000;
+constexpr uint32_t kNoCellsPeriodMs = 5000;
+constexpr int kCellReads = 16;
+
+ring::Cutoff cutoff(RING_SETTLE_MS, RING_HOLD_MS);
+cell::Guard cells({CELL_NONE_V, CELL_CUT_V, CELL_WARN_V, CELL_HYST_V, 2});
+button::Debounce press(BUTTON_DEBOUNCE_MS, BUTTON_LONG_MS);
+bool lines_managed = false;  // DI and CI found on FastLED's SPI at boot, so we may move them
+
+constexpr gpio_num_t kData = static_cast<gpio_num_t>(LED_DATA_PIN);
+constexpr gpio_num_t kClock = static_cast<gpio_num_t>(LED_CLOCK_PIN);
+
+// FastLED's ESP-IDF SPI backend drives the ring on SPI2 through the GPIO matrix.
+bool lines_on_spi() {
+  return GPIO.func_out_sel_cfg[kData].func_sel == spi_periph_signal[SPI2_HOST].spid_out &&
+         GPIO.func_out_sel_cfg[kClock].func_sel == spi_periph_signal[SPI2_HOST].spiclk_out;
+}
+
+// DI and CI on the SPI, or held low: low whenever the ring has no power, so the S3 never feeds it
+// through its data pins' protection diodes (and noise cannot clock in a frame).
+void ring_lines(bool spi) {
+  if (!lines_managed) return;
+  if (spi) {
+    esp_rom_gpio_connect_out_signal(kData, spi_periph_signal[SPI2_HOST].spid_out, false, false);
+    esp_rom_gpio_connect_out_signal(kClock, spi_periph_signal[SPI2_HOST].spiclk_out, false, false);
+    return;
+  }
+  gpio_set_level(kData, 0);  // before the switch over, so neither pin glitches high
+  gpio_set_level(kClock, 0);
+  gpio_set_direction(kData, GPIO_MODE_OUTPUT);
+  gpio_set_direction(kClock, GPIO_MODE_OUTPUT);
+  esp_rom_gpio_connect_out_signal(kData, SIG_GPIO_OUT_IDX, false, false);
+  esp_rom_gpio_connect_out_signal(kClock, SIG_GPIO_OUT_IDX, false, false);
+}
+
+// Moves the pins with the cutoff: power before data on the way up, data before power down.
+void ring_apply(ring::State to) {
+  if (to == ring::State::kRising) digitalWrite(RING_EN_PIN, HIGH);
+  if (to == ring::State::kOn) ring_lines(true);
+  if (to == ring::State::kOff) {
+    ring_lines(false);
+    digitalWrite(RING_EN_PIN, LOW);
+  }
+  if (to != ring::State::kRising) lab_core::Event("ring").str("state", ring::name(to)).emit();
+}
+
+// Millivolts at the divider, averaged, with the ring powered so the bus is loaded (a dark ring,
+// ~10-14 mA): real cells hold, D1's leakage on USB alone collapses.
+uint32_t cell_mv() {
+  const bool pulse = !cutoff.power();
+  if (pulse) {
+    digitalWrite(RING_EN_PIN, HIGH);  // DI and CI stay low: the ring stays dark
+    delay(CELL_LOAD_MS);
+  }
+  uint32_t sum = 0;
+  for (int i = 0; i < kCellReads; ++i) sum += analogReadMilliVolts(CELL_PIN);
+  if (pulse) digitalWrite(RING_EN_PIN, LOW);
+  return sum / kCellReads;
+}
+
+// A reading when due; a `cell` event when the level changes or a period has passed.
+void read_cells(uint32_t now_ms, bool force) {
+  static uint32_t last_read = 0;
+  static uint32_t last_emit = 0;
+  const uint32_t period =
+      cells.level() == cell::Level::kNone ? kNoCellsPeriodMs : CELL_PERIOD_S * 1000UL;
+  if (!force && now_ms - last_read < period) return;
+  last_read = now_ms;
+  const cell::Level before = cells.level();
+  const uint32_t mv = cell_mv();
+  const float v = cell::volts(mv, CELL_DIVIDER, CELL_CAL);
+  const cell::Level level = cells.update(v);
+  if (!force && level == before && now_ms - last_emit < CELL_PERIOD_S * 1000UL) return;
+  last_emit = now_ms;
+  lab_core::Event("cell")
+      .real("v", v)
+      .num("mv", mv)
+      .str("level", cell::name(level))
+      .flag("wired", CELL_WIRED)
+      .flag("cal", CELL_CAL != 1.0f)
+      .emit();
+}
+
+// Whether the frame may light the ring at all.
+bool ring_allowed() {
+  bool ok = true;
+#if CELL_WIRED
+  ok = ok && cells.level() != cell::Level::kNone;  // no cells: nothing powers the ring
+#endif
+#if CELL_GUARD
+  ok = ok && cells.level() != cell::Level::kCut;
+#endif
+  return ok;
+}
 
 #if DEMO_MODE
 // gain: the pattern's own brightness (0..255). Patterns that light the whole ring sit near the
@@ -88,8 +190,15 @@ float glow_level(uint32_t now_ms) {
 void setup() {
   lab_core::begin({LAB_PROJECT, LAB_FW, POWER_VOLTS, POWER_MAX_MA});  // applies the power cap
   lab_board::begin();
+  pinMode(RING_EN_PIN, OUTPUT);  // R3 has held it low since reset; the ring has no power
+  digitalWrite(RING_EN_PIN, LOW);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
   lab_core::add_clocked_leds<LED_TYPE, LED_DATA_PIN, LED_CLOCK_PIN, LED_ORDER,
                              DATA_RATE_MHZ(LED_RATE_MHZ)>(leds, NUM_LEDS);
+  lines_managed = lines_on_spi();
+  ring_lines(false);  // FastLED just took DI and CI: low until the ring has power
+  gpio_set_drive_capability(kData, GPIO_DRIVE_CAP_0);  // the weakest drive is plenty at 1 MHz
+  gpio_set_drive_capability(kClock, GPIO_DRIVE_CAP_0);
   FastLED.setBrightness(DEMO_MODE ? 255 : GLOW_BRIGHTNESS);  // demo: each pattern has a gain
   lab_core::Event("leds")
       .num("n", NUM_LEDS)
@@ -97,7 +206,15 @@ void setup() {
       .num("clk", LED_CLOCK_PIN)
       .str("driver", "SPI")
       .num("cap_ma", POWER_MAX_MA)
+      .num("ring_en", RING_EN_PIN)
       .emit();
+  if (!lines_managed) {
+    lab_core::Event("err")
+        .str("code", "ring_lines")
+        .str("why", "DI/CI not on SPI2 via the GPIO matrix: cannot hold them low")
+        .emit();
+  }
+  read_cells(millis(), true);  // first, before the boot glow and WiFi
 #if LAB_NET_ON
   lab_net::begin({MDNS_NAME, WIFI_SSID, WIFI_PASSWORD, OTA_ENABLED, OTA_PASSWORD});
 #else
@@ -118,7 +235,12 @@ void loop() {
   lab_fx::glow(leds, layout, lab::AudioFrame{}, now);
   for (CRGB& px : leds) px = lab::scale(px, level);
 #endif
-  FastLED.show();
+  const bool lit = level > 0 && ring_allowed();
+  if (!lit) fill_solid(leds, NUM_LEDS, CRGB::Black);
+  const ring::State was = cutoff.state();
+  const ring::State state = cutoff.update(lit, now);
+  if (state != was) ring_apply(state);
+  if (cutoff.data()) FastLED.show();
   ++frames;
 
   if (now - window_start >= kFpsPeriodMs) {
@@ -130,7 +252,8 @@ void loop() {
         .num("heap", ESP.getFreeHeap())
         .num("bright", shown)
         .num("ma_est", lab::estimate_ma(leds, NUM_LEDS, shown))
-        .real("level", level);
+        .real("level", level)
+        .str("ring", ring::name(state));
 #if LAB_NET_ON
     event.num("rssi", lab_net::rssi());
 #endif
@@ -147,5 +270,13 @@ void loop() {
   }
   wall_clock::poll();
 #endif
+  read_cells(now, false);
+  const button::Press p = press.update(digitalRead(BUTTON_PIN) == LOW, now);
+  if (p != button::Press::kNone) {
+    lab_core::Event("button")
+        .str("press", p == button::Press::kLong ? "long" : "short")
+        .num("ms", press.held_ms())
+        .emit();
+  }
   delay(10);
 }

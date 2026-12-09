@@ -251,11 +251,11 @@ def phase2():
         # the s3mini: GPIO 2 straight to Q2; data through R6 / R7 to the tail
         d += (s := elm.Ic(
             pins=[
-                elm.IcPin(name="GPIO 2 *", side="left", anchorname="g2"),
-                elm.IcPin(name="GPIO 1 *", side="left", anchorname="g1"),
+                elm.IcPin(name="GPIO 2", side="left", anchorname="g2"),
+                elm.IcPin(name="GPIO 1", side="left", anchorname="g1"),
                 elm.IcPin(name="5V", side="left", anchorname="v5"),
                 elm.IcPin(name="GND", side="bottom", anchorname="gnd"),
-                elm.IcPin(name="GPIO 9 *", side="right", anchorname="g9"),
+                elm.IcPin(name="GPIO 9", side="right", anchorname="g9"),
                 elm.IcPin(name="GPIO 4", side="right", anchorname="g4"),
                 elm.IcPin(name="GPIO 5", side="right", anchorname="g5"),
             ],
@@ -314,7 +314,7 @@ def phase2():
         d += elm.Line().at((x7, r7.end[1])).to((x7, j1.l3[1])).color(GREEN)
         d += elm.Line().at((x7, j1.l3[1])).to(j1.l3).color(GREEN)
         d += elm.Label().at((s.gnd[0] - 1.0, s.gnd[1] - 3.0)).label(
-            "* proposed pins, not in board.h yet", fontsize=9, halign="left", color=GREY)
+            "GPIO 1, 2, 9: BOARD_CELL_SENSE_PIN, BOARD_LOAD_EN_PIN, BOARD_BUTTON_PIN", fontsize=9, halign="left", color=GREY)
     print("wrote", out.relative_to(HERE.parents[2]))
 
 

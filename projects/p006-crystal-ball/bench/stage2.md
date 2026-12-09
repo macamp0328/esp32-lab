@@ -6,11 +6,12 @@ Drawings: [p006-2-breadboard.svg](p006-2-breadboard.svg) (every hole, badge = st
 **Not before all four:**
 1. Stage 1b built and measured (M1-M6).
 2. Q2, the 2N7000 (due 2026-12-09).
-3. New firmware, flashed over USB with the cells out. Q1 keeps the ring unpowered until GPIO 2
-   turns it on, and today's firmware never drives GPIO 2: it would push DI and CI into an
-   unpowered ring. The new one drives GPIO 2 only while the ring glows, holds DI and CI low while
-   it is off, reads the cells on GPIO 1 and logs the button on GPIO 9. That needs GPIO 1, 2 and 9
-   named in `boards/s3mini/board.h` (your yes first).
+3. The stage 2 firmware, flashed over USB with the cells out: I set `CELL_WIRED 1` in
+   `include/config.h` and flash it when you are ready. Q1 keeps the ring unpowered until GPIO 2
+   turns it on. The firmware drives GPIO 2 only while the ring glows, holds DI and CI low while it
+   is off, and keeps the ring off with no cells on the bus. It reads the cells on GPIO 1 (a `cell`
+   event) and logs the button on GPIO 9 (a `button` event). Written and tested 2026-12-09; the
+   cutoff itself is proven only on this board.
 4. The bench lead, from one 4-pin JST SM pair and your stage 0 B pin map:
    - hidden-contact half (the box tail): a male Dupont pin crimped on each of its 4 wires;
    - pin half: a female Dupont pin and a 1-pin housing on each wire, so the ring's 4 male leads
@@ -75,7 +76,9 @@ other way round, stop and tell me.
     voltage; row 32 between the two. F2 and F3 not warm.
 19. Ring still unplugged. Switch **ON**: the s3mini boots from the cells. During the 60 s boot
     glow, top row 24 reads the + bus (the cutoff on). After it, outside 18:00-22:00, row 24 reads
-    ~0 V and rows 14 and 16 ~0 V (the cutoff off, DI and CI held low).
+    ~0 V and rows 14 and 16 ~0 V (the cutoff off, DI and CI held low). With USB in, the log shows
+    `cell` level `ok` and `ring` `on`, then `off`. A short press and a long press of the button
+    each log a `button` event.
 20. Switch **OFF**, plug the ring in, switch **ON**: boot glow, then the clock decides.
 
 ## Measure (README "Measure" rows this stage can settle)
@@ -85,7 +88,7 @@ other way round, stop and tell me.
 | N2 | Q3's drop, ring lit | red row 26, black row 27, mV | under 50 mV |
 | N3 | s3mini 3V3 on full cells | red probe on the s3mini's 3V3 pad (row 3), black on − rail | 3.2-3.35 V |
 | N4 | + bus, switch OFF, USB in | bottom + rail to − rail | anywhere 0.5-4.5 V (D1's leakage) |
-| N5 | Cell sense | the `cell` event against the meter on the + bus | within ~0.1 V |
+| N5 | Cell sense | the `cell` event's `v` against the meter on the + bus, same minute | within ~0.1 V; the ratio becomes `CELL_CAL` |
 
 Done: switch OFF, then USB out. Overnight: cells out. Send back the stage 0 B pin map (before
 step 17) and N1-N5; I write them in the README.
