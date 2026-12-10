@@ -4,7 +4,7 @@ Newest first. Five lines each: date and title, what, instead of, why, revisit wh
 Read before changing anything an entry covers. A version bump is a new entry plus a green CI.
 
 ## 2026-12-09 · s3mini: GPIO 1 cell sense, GPIO 2 load switch, GPIO 9 button; DI/CI held low off
-- What: `BOARD_CELL_SENSE_PIN` 1 (ADC1_CH0, a 100k/100k divider), `BOARD_LOAD_EN_PIN` 2 (high = on, 100k pull-down), `BOARD_BUTTON_PIN` 9 (to ground, internal pull-up) in boards/s3mini/board.h (Miles ok). p006 powers its ring through that switch and, while it is off, takes DI and CI off FastLED's SPI2 in the GPIO matrix and holds them low; it checks the routing at boot and logs `err` `ring_lines` if FastLED moved
+- What: `BOARD_CELL_SENSE_PIN` 1 (ADC1_CH0, a 100k/100k divider), `BOARD_LOAD_EN_PIN` 2 (high = on, 100k pull-down), `BOARD_BUTTON_PIN` 9 (to ground, internal pull-up) in boards/s3mini/board.h (Miles ok). p006 powers its ring through that switch and, while it is off, takes DI and CI off FastLED's SPI2 in the GPIO matrix and holds them low; it checks the routing after the first frame (FastLED sets up its SPI then, not in addLeds) and logs `err` `ring_lines` if FastLED moved
 - Instead of: leaving DI and CI on the SPI (the S3's MOSI idle level is not low by default) or ending and restarting FastLED's SPI bus each time
 - Why: an unpowered ring fed through its data pins' protection diodes; ADC1 works with WiFi on; GPIO 2 has no strapping role, so the pull-down keeps the ring off through reset; GPIO 9 is an RTC pin, so the button can wake deep sleep later
 - Revisit when: FastLED changes its ESP32 SPI backend (the boot check fails), or a board needs ADC2 or more buttons

@@ -40,7 +40,8 @@ constexpr int kCellReads = 16;
 ring::Cutoff cutoff(RING_SETTLE_MS, RING_HOLD_MS);
 cell::Guard cells({CELL_NONE_V, CELL_CUT_V, CELL_WARN_V, CELL_HYST_V, 2});
 button::Debounce press(BUTTON_DEBOUNCE_MS, BUTTON_LONG_MS);
-bool lines_managed = false;  // DI and CI found on FastLED's SPI at boot, so we may move them
+bool lines_checked = false;  // FastLED's SPI comes up on the first frame; checked right after
+bool lines_managed = false;  // DI and CI found on that SPI, so we may move them
 
 constexpr gpio_num_t kData = static_cast<gpio_num_t>(LED_DATA_PIN);
 constexpr gpio_num_t kClock = static_cast<gpio_num_t>(LED_CLOCK_PIN);
@@ -52,20 +53,39 @@ bool lines_on_spi() {
 }
 
 // DI and CI on the SPI, or held low: low whenever the ring has no power, so the S3 never feeds it
-// through its data pins' protection diodes (and noise cannot clock in a frame).
+// through its data pins' protection diodes (and noise cannot clock in a frame). Before the first
+// frame they are plain GPIOs, held low; the first frame's SPI set-up takes them over.
 void ring_lines(bool spi) {
-  if (!lines_managed) return;
   if (spi) {
+    if (!lines_managed) return;
     esp_rom_gpio_connect_out_signal(kData, spi_periph_signal[SPI2_HOST].spid_out, false, false);
     esp_rom_gpio_connect_out_signal(kClock, spi_periph_signal[SPI2_HOST].spiclk_out, false, false);
     return;
   }
+  if (lines_checked && !lines_managed) return;  // FastLED drives them some other way: hands off
   gpio_set_level(kData, 0);  // before the switch over, so neither pin glitches high
   gpio_set_level(kClock, 0);
   gpio_set_direction(kData, GPIO_MODE_OUTPUT);
   gpio_set_direction(kClock, GPIO_MODE_OUTPUT);
   esp_rom_gpio_connect_out_signal(kData, SIG_GPIO_OUT_IDX, false, false);
   esp_rom_gpio_connect_out_signal(kClock, SIG_GPIO_OUT_IDX, false, false);
+}
+
+// Once, after the first frame: are DI and CI where ring_lines() expects them?
+void check_lines() {
+  if (lines_checked) return;
+  lines_checked = true;
+  lines_managed = lines_on_spi();
+  gpio_set_drive_capability(kData, GPIO_DRIVE_CAP_0);  // the weakest drive is plenty at 1 MHz
+  gpio_set_drive_capability(kClock, GPIO_DRIVE_CAP_0);
+  if (!lines_managed) {
+    lab_core::Event("err")
+        .str("code", "ring_lines")
+        .str("why", "DI/CI not on SPI2 via the GPIO matrix: cannot hold them low")
+        .num("data_sel", GPIO.func_out_sel_cfg[kData].func_sel)
+        .num("clk_sel", GPIO.func_out_sel_cfg[kClock].func_sel)
+        .emit();
+  }
 }
 
 // Moves the pins with the cutoff: power before data on the way up, data before power down.
@@ -195,10 +215,7 @@ void setup() {
   pinMode(BUTTON_PIN, INPUT_PULLUP);
   lab_core::add_clocked_leds<LED_TYPE, LED_DATA_PIN, LED_CLOCK_PIN, LED_ORDER,
                              DATA_RATE_MHZ(LED_RATE_MHZ)>(leds, NUM_LEDS);
-  lines_managed = lines_on_spi();
-  ring_lines(false);  // FastLED just took DI and CI: low until the ring has power
-  gpio_set_drive_capability(kData, GPIO_DRIVE_CAP_0);  // the weakest drive is plenty at 1 MHz
-  gpio_set_drive_capability(kClock, GPIO_DRIVE_CAP_0);
+  ring_lines(false);                                         // low until the ring has power
   FastLED.setBrightness(DEMO_MODE ? 255 : GLOW_BRIGHTNESS);  // demo: each pattern has a gain
   lab_core::Event("leds")
       .num("n", NUM_LEDS)
@@ -208,12 +225,6 @@ void setup() {
       .num("cap_ma", POWER_MAX_MA)
       .num("ring_en", RING_EN_PIN)
       .emit();
-  if (!lines_managed) {
-    lab_core::Event("err")
-        .str("code", "ring_lines")
-        .str("why", "DI/CI not on SPI2 via the GPIO matrix: cannot hold them low")
-        .emit();
-  }
   read_cells(millis(), true);  // first, before the boot glow and WiFi
 #if LAB_NET_ON
   lab_net::begin({MDNS_NAME, WIFI_SSID, WIFI_PASSWORD, OTA_ENABLED, OTA_PASSWORD});
@@ -240,7 +251,10 @@ void loop() {
   const ring::State was = cutoff.state();
   const ring::State state = cutoff.update(lit, now);
   if (state != was) ring_apply(state);
-  if (cutoff.data()) FastLED.show();
+  if (cutoff.data()) {
+    FastLED.show();
+    check_lines();
+  }
   ++frames;
 
   if (now - window_start >= kFpsPeriodMs) {
