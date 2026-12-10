@@ -1,6 +1,6 @@
 # p006-crystal-ball
 
-**Status:** prototype, evening glow on (`DEMO_MODE 0` since 2026-12-09) with the ring cutoff, cell and button firmware (2026-12-10, rung 4 on the phase 1 breadboard: WiFi, clock synced, fps 76 lit and 98 dark, ring on at boot and off at 62 s, no err; the cutoff itself waits for the phase 2 board) · earlier, demo rotation (rung 4 on s3mini 720c with the ring wired: WiFi, clock, fps 76; 2 h soak 2026-11-23: fps 76–77, heap flat, WiFi never dropped; OTA update ok, app0 → app1)  ·  **Last HIL check:** 2026-11-26 s3mini 720c: cap 200 mA under the orb, brighter but "not bright"; nothing warm on the ring or the s3mini (ok)
+**Status:** prototype, evening glow on (`DEMO_MODE 0` since 2026-12-09) with the ring cutoff, cell and button firmware (2026-12-10, rung 4 on the phase 1 breadboard: WiFi, clock synced, fps 76 lit and 98 dark, ring on at boot and off at 62 s, no err; HIL ok 2026-12-10: a 10 s on / 10 s off test build relit the ring every time (Miles); the cutoff itself waits for the phase 2 board) · earlier, demo rotation (rung 4 on s3mini 720c with the ring wired: WiFi, clock, fps 76; 2 h soak 2026-11-23: fps 76–77, heap flat, WiFi never dropped; OTA update ok, app0 → app1)  ·  **Last HIL check:** 2026-11-26 s3mini 720c: cap 200 mA under the orb, brighter but "not bright"; nothing warm on the ring or the s3mini (ok)
 
 A hand-blown glass orb on a planter pot, lit from below by a small LED ring. It glows warm from
 18:00 to 22:00, every day. Phase 1 runs on a breadboard from laptop USB; the battery build is
