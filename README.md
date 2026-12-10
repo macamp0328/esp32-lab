@@ -26,7 +26,7 @@ just new p003-desk-lamp --board s3mini
 | [p003-bench](projects/p003-bench/README.md) | m5stickc-plus11, s3mini | bench-verified | 2026-10-22 m5stickc-plus11 ok (showcase fps per LED count; A-hold starts the suite) |
 | [p004-sense](projects/p004-sense/README.md) | m5stickc-plus11 | bench-verified | 2026-10-23 m5stickc-plus11 ok (all six steps) |
 | [p005-trio](projects/p005-trio/README.md) | m5stickc-plus11, s3mini | bench-verified | 2026-10-27 S3 pixels match their corners (RGB fix); step 5 to redo |
-| [p006-crystal-ball](projects/p006-crystal-ball/README.md) | s3mini | prototype, evening glow on (`DEMO_MODE 0` since 2026-12-09, for the phase 1b measurements; rung 4: WiFi, clock synced, fps 76, no err) · earlier, demo rotation (rung 4 on s3mini 720c with the ring wired: WiFi, clock, fps 76; 2 h soak 2026-11-23: fps 76–77, heap flat, WiFi never dropped; OTA update ok, app0 → app1) | 2026-11-26 s3mini 720c: cap 200 mA under the orb, brighter but "not bright"; nothing warm on the ring or the s3mini (ok) |
+| [p006-crystal-ball](projects/p006-crystal-ball/README.md) | s3mini | prototype, evening glow on (`DEMO_MODE 0` since 2026-12-09) with the ring cutoff, cell and button firmware (2026-12-10, rung 4 on the phase 1 breadboard: WiFi, clock synced, fps 76 lit and 98 dark, ring on at boot and off at 62 s, no err; the cutoff itself waits for the phase 2 board) · earlier, demo rotation (rung 4 on s3mini 720c with the ring wired: WiFi, clock, fps 76; 2 h soak 2026-11-23: fps 76–77, heap flat, WiFi never dropped; OTA update ok, app0 → app1) | 2026-11-26 s3mini 720c: cap 200 mA under the orb, brighter but "not bright"; nothing warm on the ring or the s3mini (ok) |
 <!-- status:end -->
 
 ## Layout
