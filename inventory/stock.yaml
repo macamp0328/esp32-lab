@@ -405,12 +405,13 @@ parts:
   - id: mosfet-2n7000-01..10
     model: whiteeeen 2N7000 N-channel MOSFET, TO-92
     specs: 60 V, 200 mA
-    qty: 0
+    qty: 10
     source: Amazon B09G4B6V5N
+    date: 2026-12-11
     projects: [p006-crystal-ball]
     notes: >-
-      ordered 2026-12-05, delayed, due 2026-12-09: set qty to 10 when it arrives; p006's Q2
-      (GPIO 2 switches Q1); an AO3400 from mosfet-sot23-kit-01 is the swap
+      ordered 2026-12-05, delivered 2026-12-11 per Amazon mail (two days late), not counted;
+      p006's Q2 (GPIO 2 switches Q1); an AO3400 from mosfet-sot23-kit-01 is the swap
   - id: diode-1n5817-01..125
     model: BOJACK 1N5817 Schottky diode, DO-41 axial
     specs: 1 A, 20 V
@@ -484,11 +485,12 @@ parts:
   - id: breadboard-830-01..03
     model: ELEGOO 830-point solderless breadboard
     specs: 4 power rails, side clips, adhesive back
-    qty: 0
+    qty: 3
     source: Amazon (ELEGOO 3-pack, ASIN not recorded)
+    date: 2026-12-10
     notes: >-
-      ordered 2026-12-05 in place of the two BusBoard BB830s, due 2026-12-12: set qty to 3 when
-      it arrives
+      ordered 2026-12-05 in place of the two BusBoard BB830s, delivered 2026-12-10 per Amazon
+      mail, not counted; bench breadboards, beside the older ones Miles already had
 tools:
   - id: soldering-station-01
     model: Aoyue 469 variable power soldering station, 60 W
